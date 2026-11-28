@@ -1,0 +1,6 @@
+model,features,balanced_accuracy,macro_f1,accuracy,params
+dummy_most_frequent,base,0.3333333333333333,0.2598500150913608,0.6387398698778678,
+logreg,base,0.4108239000018942,0.1930199555729586,0.2096792603584066,"{'model': 'logreg', 'features': 7, 'C': 0.01, 'balanced_accuracy': 0.4289622096355172, 'macro_f1': 0.19179954499237373, 'accuracy': 0.20147035820428594}"
+knn,base,0.34333621136103165,0.3380476203924017,0.5648898527565347,"{'model': 'knn', 'features': 7, 'k': 5, 'weights': 'uniform', 'balanced_accuracy': 0.35172495572662354, 'macro_f1': 0.34954173963806184, 'accuracy': 0.569372751446895}"
+logreg,engineered,0.5141547913128334,0.29206848937574986,0.3086405661454172,"{'model': 'logreg', 'features': 16, 'C': 0.01, 'balanced_accuracy': 0.5375471839976051, 'macro_f1': 0.2958140596515019, 'accuracy': 0.3164398560926013}"
+knn,engineered,0.40565498370542846,0.4151893104609817,0.5580413194840772,"{'model': 'knn', 'features': 16, 'k': 5, 'weights': 'distance', 'balanced_accuracy': 0.41447862502121363, 'macro_f1': 0.41666385039160697, 'accuracy': 0.5502893790082903}"

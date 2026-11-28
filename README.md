@@ -5,12 +5,25 @@
 ## Информация о проекте
 
 - **Тема № 17:** Предсказание стоимости акций
-- **Автор:** Курлянд Тимофей Александрович
+- **Команда:** Курлянд Тимофей Александрович (индивидуальный проект)
 - **Куратор:** Дмитрий Янышев
 
 ## Цель
 
 Разработать и исследовать AutoML-подход к прогнозированию стоимости криптовалют и ценных бумаг по временным рядам с применением моделей глубокого обучения.
+
+## План работы на год
+
+| № | Чекпойнт | Результат | Статус |
+|---|---|---|---|
+| 1 | Старт и планирование | Тема, куратор, репозиторий, README с планом | выполнен |
+| 2 | Разведочный анализ данных | [`notebooks/EDA.ipynb`](notebooks/EDA.ipynb): данные Binance, разметка triple barrier, признаки, стационарность, baseline | выполнен |
+| 3 | Первые ML-модели | [`notebooks/ML.ipynb`](notebooks/ML.ipynb): Dummy, KNN, логистическая регрессия, LSTM, подбор гиперпараметров, анализ ошибок | в работе |
+| 4 | ML-сервис на FastAPI | REST API: приём последних свечей, инференс модели, сигнал `LONG` / `SHORT` / `NO TRADE` с вероятностями | запланирован |
+| 5 | DL-модели и AutoML | PatchTST, Temporal Transformer, LSTM; Optuna с walk-forward валидацией и OOT-holdout; сравнение с бустингом | запланирован |
+| 6 | Pretrained-модели | Сравнение Kronos, Chronos-2, Granite TTM с обучаемыми моделями на одинаковых разбиениях | запланирован |
+| 7 | MVP | Streamlit-интерфейс поверх API, Docker, бэктест Risk Engine с комиссиями | запланирован |
+| 8 | Защита проекта | Итоговый отчёт, презентация, демонстрация сервиса | запланирован |
 
 ## Поддерживаемые тикеры
 
@@ -68,6 +81,46 @@ walk-forward экспериментов сохраняются в `artifacts/bas
 ```powershell
 uv sync --extra dev --extra eda
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/EDA.ipynb
+```
+
+Сравнение свечей и сделок BTC (октябрь 2024):
+[`notebooks/EDA_candles_trades.ipynb`](notebooks/EDA_candles_trades.ipynb).
+
+Как использовать сделки в системе:
+[`notebooks/EDA_trades_usage.ipynb`](notebooks/EDA_trades_usage.ipynb).
+
+```powershell
+uv run automl-dl download-aggtrades --symbol BTC/USDT --month 2024-10
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/EDA_candles_trades.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/EDA_trades_usage.ipynb
+```
+
+## Чекпойнт 3: первые ML-модели
+
+Файл чекпойнта: [`notebooks/ML.ipynb`](notebooks/ML.ipynb).
+
+Задача: по часовым свечам BTC/USDT предсказать, какой барьер triple barrier
+(тейк 2 ATR, стоп 1 ATR, горизонт 24 часа) будет достигнут первым. Последний год —
+отложенный тест, гиперпараметры подбираются только на истории до него.
+Ключевая метрика — balanced accuracy.
+
+| Модель | Признаки | Balanced accuracy на тесте |
+|---|---|---:|
+| Константа (самый частый класс) | — | 0.333 |
+| KNN | базовые | 0.343 |
+| Логистическая регрессия | базовые | 0.411 |
+| KNN | инженерные | 0.406 |
+| Логистическая регрессия, `C = 0.01` | инженерные | 0.514 |
+| LSTM (1 слой, 32 нейрона), 5 seed | инженерные | 0.534 ± 0.006 |
+
+В ноутбуке также матрица ошибок и худшие примеры, кривая качества по объёму
+данных и проверка аугментаций. Результаты лежат в `reports/checkpoint3/`,
+поэтому ноутбук выполняется без скачивания данных.
+
+```powershell
+uv run python scripts/checkpoint3_ml.py
+uv run python scripts/build_ml_notebook.py
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/ML.ipynb
 ```
 
 ## Проверка

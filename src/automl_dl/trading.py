@@ -17,9 +17,10 @@ class TradeSignal:
 
 @dataclass(frozen=True)
 class RiskParameters:
-    min_confidence: float = 0.55
-    min_edge_after_costs: float = 0.001
-    round_trip_cost: float = 0.002
+    # Calibrated on BTC 15m 2024-01..10 HGB OOF grid (artifacts/risk_calibration).
+    min_confidence: float = 0.75
+    min_edge_after_costs: float = 0.0
+    round_trip_cost: float = 0.0024
     minimum_reward_risk: float = 1.5
     max_holding_bars: int = 24
 
@@ -36,7 +37,15 @@ class RiskEngine:
         direction_probabilities: np.ndarray,
         return_quantiles: np.ndarray,
         atr_return: float,
+        strong_grab_active: bool = False,
+        grab_side: int = 0,
     ) -> TradeSignal:
+        """Map model outputs to a trade signal.
+
+        When a strong liquidity grab is active, ``grab_side`` encodes the
+        expected reversal direction (-1 after high-sweep, +1 after low-sweep).
+        Trades against that direction are blocked.
+        """
         if direction_probabilities.shape != (3,):
             raise ValueError("direction_probabilities order must be [short, flat, long]")
         if return_quantiles.shape != (3,):
@@ -46,7 +55,18 @@ class RiskEngine:
         q10, q50, q90 = return_quantiles
         threshold = self.parameters.round_trip_cost + self.parameters.min_edge_after_costs
 
-        if long_probability >= self.parameters.min_confidence and q50 > threshold:
+        allow_long = True
+        allow_short = True
+        if strong_grab_active and grab_side < 0:
+            allow_long = False
+        if strong_grab_active and grab_side > 0:
+            allow_short = False
+
+        if (
+            allow_long
+            and long_probability >= self.parameters.min_confidence
+            and q50 > threshold
+        ):
             stop = max(abs(min(q10, 0.0)), atr_return)
             take = max(q90, stop * self.parameters.minimum_reward_risk)
             return TradeSignal(
@@ -57,7 +77,11 @@ class RiskEngine:
                 self.parameters.max_holding_bars,
             )
 
-        if short_probability >= self.parameters.min_confidence and q50 < -threshold:
+        if (
+            allow_short
+            and short_probability >= self.parameters.min_confidence
+            and q50 < -threshold
+        ):
             stop = max(max(q90, 0.0), atr_return)
             take = max(abs(q10), stop * self.parameters.minimum_reward_risk)
             return TradeSignal(

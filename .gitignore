@@ -19,7 +19,7 @@ dist/
 # Data, models, and experiment artifacts
 data/raw/
 data/processed/
-models/
+/models/
 checkpoints/
 runs/
 mlruns/
