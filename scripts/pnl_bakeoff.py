@@ -34,6 +34,7 @@ INNER_DAYS = 91
 EMBARGO = 48
 TRIALS = int(os.environ.get("BAKEOFF_TRIALS", "25"))
 HPO_WINDOWS = (0, 2)
+TEST_END = os.environ.get("BAKEOFF_TEST_END", "")
 BARRIER_K = (1.0, 1.5, 2.0, 3.0)
 HORIZONS = (12, 24, 48)
 TRAIN_YEARS = (1, 2, 3, 0)
@@ -208,10 +209,12 @@ def load_market() -> Market:
 def outer_windows(market: Market) -> list[tuple[int, int]]:
     index = market.index
     end = index[-1]
+    if TEST_END:
+        end = min(end, pd.Timestamp(TEST_END, tz="UTC"))
     start = end - pd.Timedelta(days=TEST_DAYS)
     edges = [start + i * (end - start) / OUTER_WINDOWS for i in range(OUTER_WINDOWS + 1)]
     positions = [int(index.searchsorted(edge)) for edge in edges]
-    positions[-1] = len(index)
+    positions[-1] = int(index.searchsorted(end, side="right"))
     return [(positions[i], positions[i + 1]) for i in range(OUTER_WINDOWS)]
 
 
@@ -738,7 +741,7 @@ def summary() -> None:
     rng = np.random.default_rng(0)
     market = load_market()
     windows = outer_windows(market)
-    test_start, test_end = windows[0][0], len(market.index) - 1
+    test_start, test_end = windows[0][0], windows[-1][1] - 1
     close = market.frame["close"].to_numpy(float)
     rows, curves = [], {}
     for model in MODELS:
@@ -768,7 +771,8 @@ def summary() -> None:
         rows.append(row)
     buy_hold = float(np.log(close[test_end] / close[test_start]))
     curves["buy_and_hold"] = pd.Series(
-        np.log(close[test_start:] / close[test_start]), index=market.index[test_start:]
+        np.log(close[test_start : test_end + 1] / close[test_start]),
+        index=market.index[test_start : test_end + 1],
     )
     table = pd.DataFrame(rows).set_index("model").sort_values("log_pnl", ascending=False)
     table.loc["buy_and_hold", ["log_pnl", "return_pct"]] = [buy_hold, np.expm1(buy_hold) * 100]
@@ -822,9 +826,47 @@ def export(target: Path = Path("reports/pnl_bakeoff")) -> None:
     log(f"exported to {target}")
 
 
+PERIOD_DIRS = {
+    "2022-23": Path("artifacts/pnl_bakeoff_periods/2023"),
+    "2023-24": Path("artifacts/pnl_bakeoff_periods/2024"),
+    "2024-25": Path("artifacts/pnl_bakeoff_periods/2025"),
+    "2025-26": Path("artifacts/pnl_bakeoff"),
+}
+
+
+def periods_summary(target: Path = Path("reports/pnl_bakeoff")) -> None:
+    """Return, trades and significance of every model on every test year."""
+    frames = {}
+    for label, folder in PERIOD_DIRS.items():
+        path = folder / "comparison.csv"
+        if path.exists():
+            frames[label] = pd.read_csv(path, index_col=0)
+    if not frames:
+        log("no period results yet")
+        return
+    order = [*MODELS, "buy_and_hold"]
+    returns = pd.DataFrame({k: v["return_pct"] for k, v in frames.items()}).reindex(order)
+    trades = pd.DataFrame({k: v["trades"] for k, v in frames.items()}).reindex(MODELS)
+    p_values = pd.DataFrame({k: v["random_p_value"] for k, v in frames.items()}).reindex(MODELS)
+    log_pnl = pd.DataFrame({k: v["log_pnl"] for k, v in frames.items()}).reindex(order)
+    returns["compound_%"] = np.expm1(log_pnl.sum(axis=1, min_count=1)) * 100
+    returns["mean_%"] = returns[list(frames)].mean(axis=1)
+    returns["profitable"] = (returns[list(frames)] > 0).sum(axis=1).astype(str) + f"/{len(frames)}"
+    beats = returns[list(frames)].sub(returns.loc["buy_and_hold", list(frames)], axis=1) > 0
+    returns["beats_hold"] = beats.sum(axis=1).astype(str) + f"/{len(frames)}"
+    target.mkdir(parents=True, exist_ok=True)
+    returns.to_csv(target / "periods_returns.csv")
+    trades.to_csv(target / "periods_trades.csv")
+    p_values.to_csv(target / "periods_p_values.csv")
+    with pd.option_context("display.width", 200):
+        print("return, %\n", returns.round(1).to_string())
+        print("\ntrades\n", trades.round(0).to_string())
+        print("\np-value vs random entries\n", p_values.round(3).to_string())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["run", "summary", "time", "export"])
+    parser.add_argument("command", choices=["run", "summary", "time", "export", "periods"])
     parser.add_argument("--model", choices=MODELS)
     args = parser.parse_args()
     threads = int(os.environ.get("BAKEOFF_THREADS", "2"))
@@ -837,6 +879,8 @@ def main() -> None:
         time_one(args.model)
     elif args.command == "export":
         export()
+    elif args.command == "periods":
+        periods_summary()
     else:
         summary()
 
