@@ -1,0 +1,560 @@
+{
+  "logreg": {
+    "minutes": 0.25884385833342094,
+    "windows": [
+      {
+        "window": 0,
+        "start": "2025-11-16 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 12,
+          "train_years": 3,
+          "balanced": false,
+          "C": 1.9865957784940056
+        },
+        "rule": {
+          "mult": 0.75,
+          "side": "short",
+          "trades": 45
+        }
+      },
+      {
+        "window": 1,
+        "start": "2026-02-15 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 12,
+          "train_years": 3,
+          "balanced": false,
+          "C": 1.9865957784940056
+        },
+        "rule": {
+          "mult": 0.75,
+          "side": "short",
+          "trades": 45
+        }
+      },
+      {
+        "window": 2,
+        "start": "2026-05-17 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 3.0,
+          "horizon": 12,
+          "train_years": 0,
+          "balanced": true,
+          "C": 0.011903547594195103
+        },
+        "rule": {
+          "mult": 2.0,
+          "side": "short",
+          "trades": 45
+        }
+      },
+      {
+        "window": 3,
+        "start": "2026-08-16 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 3.0,
+          "horizon": 12,
+          "train_years": 0,
+          "balanced": true,
+          "C": 0.011903547594195103
+        },
+        "rule": {
+          "mult": 2.0,
+          "side": "short",
+          "trades": 45
+        }
+      }
+    ]
+  },
+  "knn": {
+    "minutes": 0.8198010450001069,
+    "windows": [
+      {
+        "window": 0,
+        "start": "2025-11-16 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 3,
+          "n_neighbors": 20,
+          "weights": "distance",
+          "metric": "manhattan"
+        },
+        "rule": {
+          "mult": 3.0,
+          "side": "both",
+          "trades": 98
+        }
+      },
+      {
+        "window": 1,
+        "start": "2026-02-15 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 3,
+          "n_neighbors": 20,
+          "weights": "distance",
+          "metric": "manhattan"
+        },
+        "rule": {
+          "mult": 3.0,
+          "side": "both",
+          "trades": 98
+        }
+      },
+      {
+        "window": 2,
+        "start": "2026-05-17 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 1.5,
+          "horizon": 12,
+          "train_years": 3,
+          "n_neighbors": 23,
+          "weights": "distance",
+          "metric": "manhattan"
+        },
+        "rule": {
+          "mult": 3.0,
+          "side": "both",
+          "trades": 51
+        }
+      },
+      {
+        "window": 3,
+        "start": "2026-08-16 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 1.5,
+          "horizon": 12,
+          "train_years": 3,
+          "n_neighbors": 23,
+          "weights": "distance",
+          "metric": "manhattan"
+        },
+        "rule": {
+          "mult": 3.0,
+          "side": "both",
+          "trades": 51
+        }
+      }
+    ]
+  },
+  "hgb": {
+    "minutes": 5.837968684999941,
+    "windows": [
+      {
+        "window": 0,
+        "start": "2025-11-16 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 3,
+          "balanced": true,
+          "learning_rate": 0.04502087075734935,
+          "max_iter": 60,
+          "max_leaf_nodes": 11,
+          "min_samples_leaf": 24,
+          "l2": 0.002394658266848478,
+          "max_features": 0.48216256655883355
+        },
+        "rule": {
+          "mult": 0.75,
+          "side": "both",
+          "trades": 116
+        }
+      },
+      {
+        "window": 1,
+        "start": "2026-02-15 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 3,
+          "balanced": true,
+          "learning_rate": 0.04502087075734935,
+          "max_iter": 60,
+          "max_leaf_nodes": 11,
+          "min_samples_leaf": 24,
+          "l2": 0.002394658266848478,
+          "max_features": 0.48216256655883355
+        },
+        "rule": {
+          "mult": 0.75,
+          "side": "both",
+          "trades": 116
+        }
+      },
+      {
+        "window": 2,
+        "start": "2026-05-17 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 1,
+          "balanced": true,
+          "learning_rate": 0.010105496350139808,
+          "max_iter": 92,
+          "max_leaf_nodes": 9,
+          "min_samples_leaf": 36,
+          "l2": 0.10464424283767362,
+          "max_features": 0.7258795593688316
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "short",
+          "trades": 38
+        }
+      },
+      {
+        "window": 3,
+        "start": "2026-08-16 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 1,
+          "balanced": true,
+          "learning_rate": 0.010105496350139808,
+          "max_iter": 92,
+          "max_leaf_nodes": 9,
+          "min_samples_leaf": 36,
+          "l2": 0.10464424283767362,
+          "max_features": 0.7258795593688316
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "short",
+          "trades": 38
+        }
+      }
+    ]
+  },
+  "lstm": {
+    "minutes": 42.14141200833328,
+    "windows": [
+      {
+        "window": 0,
+        "start": "2025-11-16 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 2.0,
+          "horizon": 12,
+          "train_years": 1,
+          "balanced": true,
+          "context": 48,
+          "lr": 0.0004455806215165317,
+          "weight_decay": 0.00495559767479163,
+          "dropout": 0.3323120352924691,
+          "steps": 246,
+          "batch": 256,
+          "hidden": 128,
+          "layers": 2
+        },
+        "rule": {
+          "mult": 2.0,
+          "side": "long",
+          "trades": 30
+        }
+      },
+      {
+        "window": 1,
+        "start": "2026-02-15 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 2.0,
+          "horizon": 12,
+          "train_years": 1,
+          "balanced": true,
+          "context": 48,
+          "lr": 0.0004455806215165317,
+          "weight_decay": 0.00495559767479163,
+          "dropout": 0.3323120352924691,
+          "steps": 246,
+          "batch": 256,
+          "hidden": 128,
+          "layers": 2
+        },
+        "rule": {
+          "mult": 2.0,
+          "side": "long",
+          "trades": 30
+        }
+      },
+      {
+        "window": 2,
+        "start": "2026-05-17 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 3.0,
+          "horizon": 12,
+          "train_years": 0,
+          "balanced": false,
+          "context": 24,
+          "lr": 0.0009699224812862276,
+          "weight_decay": 0.012941509142075765,
+          "dropout": 0.17281962567623554,
+          "steps": 209,
+          "batch": 512,
+          "hidden": 64,
+          "layers": 1
+        },
+        "rule": {
+          "mult": 1.5,
+          "side": "both",
+          "trades": 22
+        }
+      },
+      {
+        "window": 3,
+        "start": "2026-08-16 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 3.0,
+          "horizon": 12,
+          "train_years": 0,
+          "balanced": false,
+          "context": 24,
+          "lr": 0.0009699224812862276,
+          "weight_decay": 0.012941509142075765,
+          "dropout": 0.17281962567623554,
+          "steps": 209,
+          "batch": 512,
+          "hidden": 64,
+          "layers": 1
+        },
+        "rule": {
+          "mult": 1.5,
+          "side": "both",
+          "trades": 22
+        }
+      }
+    ]
+  },
+  "patchtst": {
+    "minutes": 40.903008121666545,
+    "windows": [
+      {
+        "window": 0,
+        "start": "2025-11-16 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 3.0,
+          "horizon": 48,
+          "train_years": 2,
+          "balanced": true,
+          "context": 24,
+          "lr": 0.0008855393049843484,
+          "weight_decay": 0.03813911648654863,
+          "dropout": 0.23819530556130347,
+          "steps": 152,
+          "batch": 256,
+          "patch": 12,
+          "d_model": 64,
+          "heads": 4,
+          "layers": 3
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "both",
+          "trades": 215
+        }
+      },
+      {
+        "window": 1,
+        "start": "2026-02-15 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 3.0,
+          "horizon": 48,
+          "train_years": 2,
+          "balanced": true,
+          "context": 24,
+          "lr": 0.0008855393049843484,
+          "weight_decay": 0.03813911648654863,
+          "dropout": 0.23819530556130347,
+          "steps": 152,
+          "batch": 256,
+          "patch": 12,
+          "d_model": 64,
+          "heads": 4,
+          "layers": 3
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "both",
+          "trades": 215
+        }
+      },
+      {
+        "window": 2,
+        "start": "2026-05-17 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 3.0,
+          "horizon": 48,
+          "train_years": 0,
+          "balanced": false,
+          "context": 96,
+          "lr": 0.00035571376058895105,
+          "weight_decay": 1.108927830376056e-05,
+          "dropout": 0.013565083048791747,
+          "steps": 295,
+          "batch": 256,
+          "patch": 4,
+          "d_model": 64,
+          "heads": 2,
+          "layers": 3
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "short",
+          "trades": 144
+        }
+      },
+      {
+        "window": 3,
+        "start": "2026-08-16 07:00:00+00:00",
+        "params": {
+          "features": "extended",
+          "k": 3.0,
+          "horizon": 48,
+          "train_years": 0,
+          "balanced": false,
+          "context": 96,
+          "lr": 0.00035571376058895105,
+          "weight_decay": 1.108927830376056e-05,
+          "dropout": 0.013565083048791747,
+          "steps": 295,
+          "batch": 256,
+          "patch": 4,
+          "d_model": 64,
+          "heads": 2,
+          "layers": 3
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "short",
+          "trades": 144
+        }
+      }
+    ]
+  },
+  "transformer": {
+    "minutes": 134.73538113333342,
+    "windows": [
+      {
+        "window": 0,
+        "start": "2025-11-16 07:00:00+00:00",
+        "params": {
+          "features": "base",
+          "k": 3.0,
+          "horizon": 24,
+          "train_years": 0,
+          "balanced": true,
+          "context": 24,
+          "lr": 0.00019627204382019822,
+          "weight_decay": 1.3314692647578594e-05,
+          "dropout": 0.10005549709382734,
+          "steps": 279,
+          "batch": 512,
+          "d_model": 32,
+          "heads": 4,
+          "layers": 1
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "short",
+          "trades": 130
+        }
+      },
+      {
+        "window": 1,
+        "start": "2026-02-15 07:00:00+00:00",
+        "params": {
+          "features": "base",
+          "k": 3.0,
+          "horizon": 24,
+          "train_years": 0,
+          "balanced": true,
+          "context": 24,
+          "lr": 0.00019627204382019822,
+          "weight_decay": 1.3314692647578594e-05,
+          "dropout": 0.10005549709382734,
+          "steps": 279,
+          "batch": 512,
+          "d_model": 32,
+          "heads": 4,
+          "layers": 1
+        },
+        "rule": {
+          "mult": 1.0,
+          "side": "short",
+          "trades": 130
+        }
+      },
+      {
+        "window": 2,
+        "start": "2026-05-17 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 3,
+          "balanced": true,
+          "context": 96,
+          "lr": 0.00046672330623053013,
+          "weight_decay": 0.0010756159745158485,
+          "dropout": 0.1097197422701163,
+          "steps": 513,
+          "batch": 256,
+          "d_model": 64,
+          "heads": 4,
+          "layers": 2
+        },
+        "rule": {
+          "mult": 1.5,
+          "side": "short",
+          "trades": 46
+        }
+      },
+      {
+        "window": 3,
+        "start": "2026-08-16 07:00:00+00:00",
+        "params": {
+          "features": "engineered",
+          "k": 2.0,
+          "horizon": 24,
+          "train_years": 3,
+          "balanced": true,
+          "context": 96,
+          "lr": 0.00046672330623053013,
+          "weight_decay": 0.0010756159745158485,
+          "dropout": 0.1097197422701163,
+          "steps": 513,
+          "batch": 256,
+          "d_model": 64,
+          "heads": 4,
+          "layers": 2
+        },
+        "rule": {
+          "mult": 1.5,
+          "side": "short",
+          "trades": 46
+        }
+      }
+    ]
+  }
+}

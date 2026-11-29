@@ -117,6 +117,22 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/EDA_trades_
 данных и проверка аугментаций. Результаты лежат в `reports/checkpoint3/`,
 поэтому ноутбук выполняется без скачивания данных.
 
+Отдельный раздел ноутбука сравнивает шесть моделей по прибыли после комиссии:
+вложенный walk-forward на последнем году, одинаковый бюджет подбора (25 попыток
+Optuna перед первым и третьим кварталом), стоп/тейк, горизонт и порог входа
+подбираются для каждой модели. Код — `scripts/pnl_bakeoff.py`, результаты —
+`reports/pnl_bakeoff/`.
+
+| Модель | Доходность за тестовый год | Сделок |
+|---|---:|---:|
+| Логистическая регрессия | +20.1% | 60 |
+| LSTM (3 seed) | −11.7% | 26 |
+| Transformer (3 seed) | −16.2% | 85 |
+| KNN | −25.7% | 123 |
+| HGB | −29.1% | 135 |
+| PatchTST (3 seed) | −31.0% | 196 |
+| Buy & hold BTC | −33.4% | — |
+
 ```powershell
 uv run python scripts/checkpoint3_ml.py
 uv run python scripts/build_ml_notebook.py

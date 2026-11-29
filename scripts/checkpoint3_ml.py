@@ -46,7 +46,7 @@ FRACTIONS = (0.10, 0.25, 0.50, 1.00)
 AUG_SEEDS = (0, 1, 2)
 OUT = Path("reports/checkpoint3")
 LABELS = (-1, 0, 1)
-LABEL_NAMES = { -1: "SHORT", 0: "FLAT", 1: "LONG" }
+LABEL_NAMES = {-1: "SHORT", 0: "FLAT", 1: "LONG"}
 
 BASE_FEATURES = list(DEFAULT_FEATURES)
 ENG_FEATURES = BASE_FEATURES + [
@@ -214,7 +214,9 @@ class TinyLSTM(nn.Module):
         return self.head(encoded[:, -1, :])
 
 
-def windows(features: np.ndarray, labels: np.ndarray, context: int = CONTEXT) -> tuple[np.ndarray, np.ndarray]:
+def windows(
+    features: np.ndarray, labels: np.ndarray, context: int = CONTEXT
+) -> tuple[np.ndarray, np.ndarray]:
     xs = np.empty((len(features) - context + 1, context, features.shape[1]), dtype=np.float32)
     for end in range(context - 1, len(features)):
         xs[end - context + 1] = features[end - context + 1 : end + 1]
@@ -330,7 +332,16 @@ def error_report(
     worst = worst.rename(columns={time_col: "time"})
     worst["time"] = worst["time"].astype(str)
     worst = worst[
-        ["time", "actual", "predicted", "confidence", "log_return", "atr_pct", "volatility", "log_volume"]
+        [
+            "time",
+            "actual",
+            "predicted",
+            "confidence",
+            "log_return",
+            "atr_pct",
+            "volatility",
+            "log_volume",
+        ]
     ]
     recalls = {}
     for index, label in enumerate(LABELS):
@@ -431,9 +442,7 @@ def run() -> dict:
     for mode in ("none", "jitter", "scale", "both"):
         scores = []
         for seed in AUG_SEEDS:
-            metrics, _, _, _ = lstm_scores(
-                train, test, best_cols, seed=seed, augmentation=mode
-            )
+            metrics, _, _, _ = lstm_scores(train, test, best_cols, seed=seed, augmentation=mode)
             scores.append(metrics["balanced_accuracy"])
             aug_rows.append({"augmentation": mode, "seed": seed, **metrics})
         log(f"  {mode} {np.mean(scores):.4f} ± {np.std(scores, ddof=1):.4f}")
@@ -451,7 +460,10 @@ def run() -> dict:
             "n_train": int(len(train)),
             "n_test": int(len(test)),
         },
-        "class_balance": {split: {str(k): float(v) for k, v in shares.items()} for split, shares in balance.items()},
+        "class_balance": {
+            split: {str(k): float(v) for k, v in shares.items()}
+            for split, shares in balance.items()
+        },
         "grids": {
             "base_logreg": base_logreg,
             "base_knn": base_knn,
