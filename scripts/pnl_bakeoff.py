@@ -24,6 +24,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from automl_dl import backtest as bt
+
 SYMBOL = "BTC/USDT"
 TIMEFRAME = "1h"
 COST = 0.0024
@@ -126,61 +128,12 @@ def build_panel() -> pd.DataFrame:
 
 
 def barrier_outcomes(frame: pd.DataFrame, k: float, horizon: int) -> dict[str, np.ndarray]:
-    """First-touch outcome of symmetric k*ATR barriers, as executed trades.
-
-    A long exits at the upper barrier (take) or lower barrier (stop); a short is the
-    mirror. When the bar opens beyond a barrier the fill is the open. When both
-    barriers are inside one bar the order is unknown and the trade is booked at
-    its stop. Without a touch the trade closes at the horizon close.
-    """
-    open_ = frame["open"].to_numpy(float)
-    high = frame["high"].to_numpy(float)
-    low = frame["low"].to_numpy(float)
-    close = frame["close"].to_numpy(float)
-    atr = frame["atr"].to_numpy(float)
-    n = len(close)
-    upper = close + k * atr
-    lower = close - k * atr
-    valid = np.isfinite(atr) & (atr > 0)
-    valid[n - horizon :] = False
-    label = np.zeros(n)
-    long_px = np.full(n, np.nan)
-    short_px = np.full(n, np.nan)
-    offset = np.full(n, horizon, dtype=np.int64)
-    done = np.zeros(n, dtype=bool)
-    for step in range(1, horizon + 1):
-        m = n - step
-        bar_open = np.full(n, np.nan)
-        bar_open[:m] = open_[step:]
-        hit_up = np.zeros(n, dtype=bool)
-        hit_dn = np.zeros(n, dtype=bool)
-        hit_up[:m] = high[step:] >= upper[:m]
-        hit_dn[:m] = low[step:] <= lower[:m]
-        new = valid & ~done & (hit_up | hit_dn)
-        both = new & hit_up & hit_dn
-        only_up = new & hit_up & ~hit_dn
-        only_dn = new & hit_dn & ~hit_up
-        up_fill = np.fmax(upper, bar_open)
-        dn_fill = np.fmin(lower, bar_open)
-        long_px[only_up] = up_fill[only_up]
-        long_px[only_dn | both] = dn_fill[only_dn | both]
-        short_px[only_dn] = dn_fill[only_dn]
-        short_px[only_up | both] = up_fill[only_up | both]
-        label[only_up] = 1
-        label[only_dn] = -1
-        offset[new] = step
-        done |= new
-    timeout = valid & ~done
-    horizon_close = np.full(n, np.nan)
-    horizon_close[: n - horizon] = close[horizon:]
-    long_px[timeout] = horizon_close[timeout]
-    short_px[timeout] = horizon_close[timeout]
-    label[~valid] = np.nan
+    out = bt.barrier_outcomes(frame, k, horizon)
     return {
-        "label": label,
-        "long_ret": np.log(long_px / close),
-        "short_ret": np.log(close / short_px),
-        "offset": offset,
+        "label": out.label,
+        "long_ret": out.long_ret,
+        "short_ret": out.short_ret,
+        "offset": out.offset,
     }
 
 
@@ -241,32 +194,13 @@ def train_positions(start: int, years: int, context: int) -> np.ndarray:
 def make_signal(
     prob: np.ndarray, atr_pct: np.ndarray, k: float, mult: float, side: str
 ) -> np.ndarray:
-    expected = (prob[:, 2] - prob[:, 0]) * k * atr_pct
-    signal = np.where(expected > mult * COST, 1, np.where(expected < -mult * COST, -1, 0))
-    if side == "long":
-        signal[signal < 0] = 0
-    elif side == "short":
-        signal[signal > 0] = 0
-    return signal
+    return bt.make_signal(prob, atr_pct, k, mult * COST, side)
 
 
 def simulate(
     signal: np.ndarray, long_ret: np.ndarray, short_ret: np.ndarray, offset: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """One position at a time; a new entry is allowed from the exit bar on."""
-    entries, sides, returns = [], [], []
-    free_from = 0
-    for i in np.flatnonzero(signal):
-        if i < free_from:
-            continue
-        gross = long_ret[i] if signal[i] > 0 else short_ret[i]
-        if not np.isfinite(gross):
-            continue
-        entries.append(i)
-        sides.append(int(signal[i]))
-        returns.append(gross - COST)
-        free_from = i + int(offset[i])
-    return np.array(entries, dtype=np.int64), np.array(sides), np.array(returns)
+    return bt.simulate(signal, long_ret, short_ret, offset, COST)
 
 
 def best_trading_rule(folds: list[dict[str, np.ndarray]], k: float) -> tuple[float, dict[str, Any]]:
