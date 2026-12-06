@@ -8,8 +8,10 @@ from automl_dl.backtest import (
     barrier_outcomes,
     benjamini_hochberg,
     bootstrap_mean_test,
+    close_barrier_outcomes,
     holm,
     make_signal,
+    path_trade_outcomes,
     simulate,
     stationary_bootstrap_indices,
 )
@@ -53,6 +55,49 @@ def test_both_barriers_in_one_bar_books_the_stop_for_both_sides() -> None:
     assert out.label[0] == 0
     assert out.long_ret[0] == pytest.approx(math.log(98 / 100))
     assert out.short_ret[0] == pytest.approx(math.log(100 / 102))
+
+
+def test_close_path_fills_at_first_price_beyond_barrier() -> None:
+    close = np.array([100.0, 101.0, 102.5, 98.9, 100.0])
+    out = close_barrier_outcomes(close, np.full(5, 1.0), k=2.0, horizon=3)
+    assert out.label[0] == 1
+    assert out.offset[0] == 2
+    assert out.long_ret[0] == pytest.approx(math.log(102.5 / 100))
+    assert out.short_ret[0] == pytest.approx(math.log(100 / 102.5))
+    assert out.label[1] == -1
+    assert out.offset[1] == 2
+    assert out.long_ret[1] == pytest.approx(math.log(98.9 / 101))
+
+
+def test_close_path_without_touch_times_out() -> None:
+    close = np.array([100.0, 101.0, 99.5, 100.5, 100.0])
+    out = close_barrier_outcomes(close, np.full(5, 1.0), k=2.0, horizon=3)
+    assert out.label[0] == 0
+    assert out.offset[0] == 3
+    assert out.long_ret[0] == pytest.approx(math.log(100.5 / 100))
+    assert np.isnan(out.label[-3:]).all()
+
+
+def test_path_trade_outcomes_first_touch_and_timeout() -> None:
+    close = np.array([100.0, 100.5, 99.0, 103.0, 101.0, 100.0, 100.0])
+    width = np.full(3, math.log(1.02))
+    ret, offset = path_trade_outcomes(close, np.array([0, 1, 4]), width, horizon=2)
+    assert ret[0] == pytest.approx(math.log(99 / 100))
+    assert offset[0] == 2
+    assert ret[1] == pytest.approx(math.log(103 / 100.5))
+    assert offset[1] == 2
+    assert ret[2] == pytest.approx(math.log(100 / 101))
+    assert offset[2] == 2
+
+
+def test_path_trade_outcomes_jump_fills_at_observed_price_and_tail_is_nan() -> None:
+    close = np.array([100.0, 110.0, 100.0, 100.0])
+    ret, offset = path_trade_outcomes(
+        close, np.array([0, 2]), np.full(2, math.log(1.02)), horizon=2
+    )
+    assert ret[0] == pytest.approx(math.log(1.1))
+    assert offset[0] == 1
+    assert np.isnan(ret[1])
 
 
 def test_gap_beyond_barrier_fills_at_open() -> None:

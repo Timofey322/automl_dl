@@ -13,7 +13,8 @@ import time
 from pathlib import Path
 
 PERIODS = ("2022-23", "2023-24", "2024-25", "2025-26")
-OUT = Path("artifacts/bakeoff_v2")
+DATA = os.environ.get("BAKEOFF_DATA", "ohlc")
+OUT = Path("artifacts/bakeoff_v2" if DATA == "ohlc" else "artifacts/bakeoff_close")
 THREAD_BUDGET = 24
 # model -> (optuna worker processes, torch threads per process)
 RESOURCES = {

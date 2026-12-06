@@ -85,6 +85,56 @@ def barrier_outcomes(frame: pd.DataFrame, k: float, horizon: int) -> BarrierOutc
     )
 
 
+def close_barrier_outcomes(
+    close: FloatArray, scale: FloatArray, k: float, horizon: int
+) -> BarrierOutcomes:
+    """First touch of ``close +- k * scale`` by the price path itself (no highs or lows).
+
+    The trade exits at the first observed price at or beyond a barrier, so a jump
+    through a barrier fills at the observed price, and both barriers can never be hit
+    at once. ``scale`` is in price units.
+    """
+    path = pd.DataFrame({"open": close, "high": close, "low": close, "close": close})
+    path["atr"] = scale
+    return barrier_outcomes(path, k, horizon)
+
+
+def path_trade_outcomes(
+    close: FloatArray,
+    entries: IntArray,
+    width: FloatArray,
+    horizon: int,
+    chunk: int = 4096,
+) -> tuple[FloatArray, IntArray]:
+    """Log return of the price from each entry to its exit, and the exit offset.
+
+    Barriers are symmetric at ``+-width`` (log units) around the entry close and are
+    checked on ``close[entry + 1 .. entry + horizon]``. The exit is the first observed
+    price at or beyond a barrier, otherwise the close at the horizon. A long earns the
+    returned value and a short its negative. Entries without a full horizon get NaN.
+    """
+    if horizon <= 0:
+        raise ValueError("horizon must be positive")
+    entries = np.asarray(entries, dtype=np.int64)
+    width = np.asarray(width, dtype=np.float64)
+    out = np.full(len(entries), np.nan)
+    offset = np.full(len(entries), horizon, dtype=np.int64)
+    log_close = np.log(np.asarray(close, dtype=np.float64))
+    ok = (entries + horizon < len(close)) & np.isfinite(width) & (width > 0)
+    steps = np.arange(1, horizon + 1)
+    for begin in range(0, len(entries), chunk):
+        idx = np.flatnonzero(ok[begin : begin + chunk]) + begin
+        if not len(idx):
+            continue
+        e = entries[idx]
+        path = log_close[e[:, None] + steps] - log_close[e][:, None]
+        hit = np.abs(path) >= width[idx][:, None]
+        first = np.where(hit.any(axis=1), hit.argmax(axis=1), horizon - 1)
+        out[idx] = path[np.arange(len(idx)), first]
+        offset[idx] = first + 1
+    return out, offset
+
+
 def make_signal(
     prob: FloatArray,
     atr_pct: FloatArray,

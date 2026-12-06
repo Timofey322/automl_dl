@@ -11,6 +11,11 @@ Differences from pnl_bakeoff.py:
   chronological validation tail, without a step cap below MAX_STEPS;
 * a feature set with taker flow, funding and cross-asset context is available.
 
+With ``BAKEOFF_DATA=close`` only the hourly close price of each asset is used: no
+open, high, low, volume, flow or funding. Volatility is the EWMA standard deviation
+of hourly returns, barriers are touched by the price path itself and every feature
+is a function of the four close series.
+
 Usage:
     python scripts/bakeoff_v2.py run --model lstm --period 2025-26
     python scripts/bakeoff_v2.py analyze
@@ -51,7 +56,11 @@ INNER_FOLDS = 3
 INNER_DAYS = 91
 EMBARGO = 48
 TRIALS = int(os.environ.get("BAKEOFF_TRIALS", "25"))
-BARRIER_K = (1.0, 1.5, 2.0, 3.0)
+DATA = os.environ.get("BAKEOFF_DATA", "ohlc")
+if DATA not in ("ohlc", "close"):
+    raise ValueError(f"BAKEOFF_DATA must be ohlc or close, got {DATA!r}")
+# Close-only barriers are in units of hourly return std, which is smaller than the ATR.
+BARRIER_K = (1.0, 1.5, 2.0, 3.0) if DATA == "ohlc" else (1.0, 2.0, 3.0, 4.0, 6.0)
 HORIZONS = (12, 24, 48)
 TRAIN_YEARS = (1, 2, 3, 0)
 VAL_FRACTION = 0.1
@@ -62,7 +71,9 @@ VAL_SAMPLE = 8192
 WARMUP = 100
 SEEDS = (0, 1, 2)
 HOURS_PER_YEAR = 24 * 365
-OUT = Path(os.environ.get("BAKEOFF_OUT", "artifacts/bakeoff_v2"))
+SUFFIX = "v2" if DATA == "ohlc" else "close"
+OUT = Path(os.environ.get("BAKEOFF_OUT", f"artifacts/bakeoff_{SUFFIX}"))
+REPORT = Path(f"reports/bakeoff_{SUFFIX}")
 
 CLASSICAL = ("logreg", "knn", "hgb")
 DEEP = ("lstm", "patchtst", "transformer")
@@ -112,11 +123,43 @@ FLOW = [
     "rel_ret_24",
     "btc_ret_24",
 ]
-FEATURE_SETS = {
-    "engineered": ENGINEERED + ONEHOT,
-    "extended": EXTENDED + ONEHOT,
-    "full": EXTENDED + FLOW + ONEHOT,
-}
+CLOSE_BASIC = [
+    "log_return",
+    "ret_3",
+    "ret_6",
+    "ret_12",
+    "ret_24",
+    "vol_pct",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+]
+CLOSE_EXTENDED = CLOSE_BASIC + [
+    "ret_48",
+    "ret_168",
+    "vol_ratio",
+    "vol_change",
+    "abs_ret_z",
+    "max_dist",
+    "min_dist",
+    "ma_dist_24",
+    "ma_dist_168",
+    "rsi_14",
+]
+CLOSE_CROSS = ["mkt_ret_1", "mkt_ret_24", "rel_ret_24", "btc_ret_24", "mkt_vol_ratio"]
+if DATA == "ohlc":
+    FEATURE_SETS = {
+        "engineered": ENGINEERED + ONEHOT,
+        "extended": EXTENDED + ONEHOT,
+        "full": EXTENDED + FLOW + ONEHOT,
+    }
+else:
+    FEATURE_SETS = {
+        "basic": CLOSE_BASIC + ONEHOT,
+        "extended": CLOSE_EXTENDED + ONEHOT,
+        "cross": CLOSE_EXTENDED + CLOSE_CROSS + ONEHOT,
+    }
 
 
 def log(message: str) -> None:
@@ -187,18 +230,57 @@ def build_asset(asset: str) -> pd.DataFrame:
     return frame
 
 
+def build_asset_close(asset: str) -> pd.DataFrame:
+    from automl_dl.data import BinanceOHLCVStore
+
+    candles = BinanceOHLCVStore(Path("data")).load(f"{asset}/USDT", "1h")
+    close = candles["close"].astype(float)
+    close.index = pd.to_datetime(close.index, utc=True)
+    frame = pd.DataFrame({"close": close})
+    log_return = np.log(close / close.shift(1))
+    frame["log_return"] = log_return
+    for lag in (3, 6, 12, 24, 48, 168):
+        frame[f"ret_{lag}"] = np.log(close / close.shift(lag))
+    vol = log_return.ewm(span=24, min_periods=24).std()
+    frame["vol_pct"] = vol
+    frame["atr"] = close * vol
+    frame["atr_pct"] = vol
+    frame["vol_ratio"] = vol / log_return.rolling(168).std()
+    frame["vol_change"] = np.log(vol / vol.shift(24))
+    frame["abs_ret_z"] = _zscore(log_return.abs(), 168)
+    frame["max_dist"] = np.log(close.rolling(168).max() / close) / vol
+    frame["min_dist"] = np.log(close / close.rolling(168).min()) / vol
+    frame["ma_dist_24"] = np.log(close / close.rolling(24).mean()) / vol
+    frame["ma_dist_168"] = np.log(close / close.rolling(168).mean()) / vol
+    delta = close.diff()
+    gain = delta.clip(lower=0).rolling(14).mean()
+    loss = (-delta.clip(upper=0)).rolling(14).mean()
+    frame["rsi_14"] = 100 - 100 / (1 + gain / loss)
+    hour = frame.index.hour.to_numpy()
+    dow = frame.index.dayofweek.to_numpy()
+    frame["hour_sin"] = np.sin(2 * np.pi * hour / 24)
+    frame["hour_cos"] = np.cos(2 * np.pi * hour / 24)
+    frame["dow_sin"] = np.sin(2 * np.pi * dow / 7)
+    frame["dow_cos"] = np.cos(2 * np.pi * dow / 7)
+    for other in ASSETS:
+        frame[f"is_{other.lower()}"] = float(other == asset)
+    return frame
+
+
 @dataclass
 class Market:
     index: pd.DatetimeIndex
     n: int
     features: dict[str, np.ndarray]
     outcomes: dict[tuple[float, int], bt.BarrierOutcomes]
-    atr_pct: np.ndarray
+    atr_pct: np.ndarray  # barrier unit as a fraction of price: ATR, or return std for close
+
     close: np.ndarray
 
 
 def load_market() -> Market:
-    frames = {asset: build_asset(asset) for asset in ASSETS}
+    build = build_asset if DATA == "ohlc" else build_asset_close
+    frames = {asset: build(asset) for asset in ASSETS}
     log_returns = pd.DataFrame({a: f["log_return"] for a, f in frames.items()})
     ret_24 = pd.DataFrame({a: f["ret_24"] for a, f in frames.items()})
     for frame in frames.values():
@@ -206,7 +288,12 @@ def load_market() -> Market:
         frame["mkt_ret_24"] = ret_24.mean(axis=1)
         frame["rel_ret_24"] = frame["ret_24"] - frame["mkt_ret_24"]
         frame["btc_ret_24"] = ret_24["BTC"]
-    needed = sorted(set(FEATURE_SETS["full"]) | {"atr", "open", "high", "low", "close"})
+        frame["mkt_vol_ratio"] = (
+            frame["mkt_ret_1"].ewm(span=24, min_periods=24).std()
+            / frame["mkt_ret_1"].rolling(168).std()
+        )
+    prices = {"atr", "atr_pct", "close"} | ({"open", "high", "low"} if DATA == "ohlc" else set())
+    needed = sorted(set().union(*FEATURE_SETS.values()) | prices)
     common = None
     for frame in frames.values():
         clean = frame[needed].replace([np.inf, -np.inf], np.nan).dropna().index
@@ -220,7 +307,18 @@ def load_market() -> Market:
     outcomes = {}
     for k in BARRIER_K:
         for h in HORIZONS:
-            parts = [bt.barrier_outcomes(frames[a], k, h) for a in ASSETS]
+            if DATA == "ohlc":
+                parts = [bt.barrier_outcomes(frames[a], k, h) for a in ASSETS]
+            else:
+                parts = [
+                    bt.close_barrier_outcomes(
+                        frames[a]["close"].to_numpy(np.float64),
+                        frames[a]["atr"].to_numpy(np.float64),
+                        k,
+                        h,
+                    )
+                    for a in ASSETS
+                ]
             outcomes[(k, h)] = bt.BarrierOutcomes(
                 label=np.concatenate([p.label for p in parts]),
                 long_ret=np.concatenate([p.long_ret for p in parts]),
@@ -831,7 +929,7 @@ def barrier_aucs(market: Market, params: dict[str, Any], folder: Path) -> tuple[
 
 def analyze() -> None:
     market = load_market()
-    target = Path("reports/bakeoff_v2")
+    target = REPORT
     target.mkdir(parents=True, exist_ok=True)
     rows = []
     for period in PERIODS:

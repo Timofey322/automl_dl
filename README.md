@@ -164,10 +164,21 @@ Optuna перед первым и третьим кварталом), стоп/�
 ≈ 0.70), а направление угадывается слабо (AUC 0.51–0.57). Без комиссии все
 модели в плюсе за 4 года, при 0.05% за круг — часть, при 0.10% и выше — никто.
 
+Тот же протокол повторён на данных «только цена во времени» (`BAKEOFF_DATA=close`,
+`reports/bakeoff_close/`): все модели за 4 года в минусе (от −49% до −82%),
+Reality Check p = 0.97. DL как фильтр сделок (`scripts/meta_filter.py`,
+`reports/meta_filter/`) проверен на контрольном правиле со случайными входами:
+нейросеть по сырому минутному и часовому пути цены не находит направление
+(AUC 0.48–0.50), HGB — едва (0.51–0.52). Фильтр имеет смысл только поверх
+правила со своим преимуществом.
+
 ```powershell
 uv run python scripts/fetch_flow_data.py
 uv run python scripts/run_bakeoff_v2.py          # ~17 часов на 24 потоках
 $env:PYTHONPATH = "scripts"; uv run python scripts/bakeoff_v2.py analyze
+$env:BAKEOFF_DATA = "close"; uv run python scripts/run_bakeoff_v2.py   # только цена
+uv run python scripts/meta_filter.py run --model dl --period 2025-26  # GPU, ~15 мин
+uv run python scripts/meta_filter.py analyze
 ```
 
 ```powershell
