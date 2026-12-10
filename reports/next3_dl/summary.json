@@ -1,0 +1,20 @@
+{
+ "best_arch": "patchtst",
+ "config": {
+  "window": 168,
+  "inputs": "cross",
+  "loss": "mse",
+  "target": "vol",
+  "lr": 0.0023297381706092,
+  "weight_decay": 0.0001872814688319,
+  "dropout": 0.0002522037384518,
+  "batch": 1024,
+  "hidden": 256,
+  "layers": 1,
+  "patch": 8,
+  "heads": 2,
+  "train_fraction": 1.0,
+  "assets": "all"
+ },
+ "test_from": "2025-11-15 07:00:00+00:00"
+}
