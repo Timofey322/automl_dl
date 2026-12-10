@@ -1,0 +1,27 @@
+{
+ "selected_on": "val",
+ "test_used_for_selection": false,
+ "config": {
+  "window": 336,
+  "patch": 16,
+  "stride": 8,
+  "stride_mode": "half",
+  "inputs": "vol",
+  "revin": 0,
+  "channel_independent": 0,
+  "layers": 2,
+  "hidden": 128,
+  "heads": 8,
+  "ff_mult": 4,
+  "head": "mean",
+  "activation": "relu",
+  "dropout": 0.16162249783354637,
+  "lr": 0.0006589505644964239,
+  "weight_decay": 0.0006088492334430176,
+  "batch": 256,
+  "loss": "huber",
+  "target": "vol",
+  "train_fraction": 1.0,
+  "assets": "all"
+ }
+}
