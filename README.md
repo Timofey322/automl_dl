@@ -240,6 +240,31 @@ uv run python scripts/build_dl_notebook.py
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/DL_next3.ipynb
 ```
 
+### Отдельный подбор PatchTST
+
+Файл: [`notebooks/PatchTST.ipynb`](notebooks/PatchTST.ipynb), код: `scripts/patchtst_tune.py`.
+
+48 попыток только для PatchTST: окно до 336 часов, перекрытие патчей, RevIN,
+независимые каналы, тип головы. Победителя выбрал по валидации и заново обучил
+тремя сидами. Тест в выборе не участвовал.
+
+| | Валидация, R² | Тест, R² | 95% интервал теста |
+|---|---:|---:|---|
+| Прошлый PatchTST (общий подбор) | +0.165% | −0.004% | −0.10% … +0.10% |
+| Этот подбор, среднее 3 сидов | +0.066% | −0.089% | −0.19% … 0.00% |
+
+Выбранная схема: окно 336 часов, патч 16 часов с шагом 8, входы из своей доходности,
+волатильности и часа суток, два слоя шириной 128. Пять лучших попыток сошлись в неё.
+На тесте направление 50%. Прогноз в 59 раз меньше реального движения, поэтому на графике
+цены он сливается с последней ценой. Зазор меньше 0.05%. На обучении R² тоже только
++0.08%, так что более широкая сеть здесь ничего не добавит.
+
+```powershell
+uv run python scripts/patchtst_tune.py     # ~45 минут на RTX 3060
+uv run python scripts/build_patchtst_notebook.py
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/PatchTST.ipynb
+```
+
 Рядом лежат вспомогательные эксперименты той же ветки. `scripts/lstm_next3.py`: та же
 постановка на LSTM для дневной крипты и макро-рядов (S&P 500, EURUSD, золото, Brent,
 данные качает `scripts/fetch_macro_data.py`). `scripts/vol_cnn.py`: прогноз волатильности
