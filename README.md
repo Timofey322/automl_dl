@@ -267,6 +267,7 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/PatchTST.ip
 
 ### CatBoost и прогноз трёх точек
 
+Файл: [`notebooks/ATR_CatBoost.ipynb`](notebooks/ATR_CatBoost.ipynb).
 Код: `scripts/atr_catboost.py`. Результаты: `reports/atr_catboost/`.
 
 Барьер это ATR(14) в процентах от цены. Метка смотрит на те же три часа, что предсказывает
@@ -297,6 +298,8 @@ logloss валидации с 1.060 до 1.035.
 ```powershell
 uv pip install catboost
 uv run python scripts/atr_catboost.py
+uv run python scripts/build_atr_notebook.py
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/ATR_CatBoost.ipynb
 ```
 
 Рядом лежат вспомогательные эксперименты той же ветки. `scripts/lstm_next3.py`: та же
