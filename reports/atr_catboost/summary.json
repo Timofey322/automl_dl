@@ -1,0 +1,32 @@
+{
+ "price": {
+  "depth": 7,
+  "lr": 0.03402520366689627,
+  "l2": 0.5432176219989322,
+  "random_strength": 0.9462850527725516,
+  "min_data": 29,
+  "trees": 203,
+  "val_logloss": 1.0577137083096613,
+  "tau": 0.4425
+ },
+ "price_patch": {
+  "depth": 4,
+  "lr": 0.12784387569498196,
+  "l2": 8.272154081209923,
+  "random_strength": 2.410139691158526,
+  "min_data": 177,
+  "trees": 145,
+  "val_logloss": 1.0595344312548995,
+  "tau": 0.463
+ },
+ "patch_reaches_atr_share": 0.0,
+ "median_abs_forecast_pct": 0.01222331766402851,
+ "median_atr_pct": 0.6940331212355118,
+ "tree_compare": {
+  "early_best_logloss": 1.059813414278601,
+  "early_seconds": 10.437091399988276,
+  "grid_best_logloss": 1.0350666040148644,
+  "grid_seconds": 105.80167739999888,
+  "early_trees_median": 87.5
+ }
+}

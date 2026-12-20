@@ -49,6 +49,7 @@ def triple_barrier_labels(
     exit_offsets = np.full(size, np.nan)
     mfe = np.full(size, np.nan)
     mae = np.full(size, np.nan)
+    signed_move = np.full(size, np.nan)
 
     for index in range(size - horizon):
         if not np.isfinite(atr[index]) or atr[index] <= 0:
@@ -62,24 +63,29 @@ def triple_barrier_labels(
 
         label = LABEL_FLAT
         offset = horizon
+        move = float(np.log(close[index + horizon] / close[index]))
         for step, (bar_high, bar_low) in enumerate(zip(future_high, future_low, strict=True), 1):
             hit_upper = bar_high >= upper
             hit_lower = bar_low <= lower
             if hit_upper and hit_lower:
                 label = LABEL_FLAT
                 offset = step
+                move = 0.0
                 break
             if hit_upper:
                 label = LABEL_LONG
                 offset = step
+                move = float(np.log(upper / close[index]))
                 break
             if hit_lower:
                 label = LABEL_SHORT
                 offset = step
+                move = float(np.log(lower / close[index]))
                 break
 
         labels[index] = label
         exit_offsets[index] = offset
+        signed_move[index] = move
 
     return pd.DataFrame(
         {
@@ -87,6 +93,7 @@ def triple_barrier_labels(
             "exit_offset": exit_offsets,
             "mfe": mfe,
             "mae": mae,
+            "signed_move": signed_move,
         },
         index=frame.index,
     )

@@ -44,9 +44,20 @@ dev = [
     "pytest-cov>=6.0",
     "ruff>=0.8",
 ]
+markets = [
+    "yfinance>=1.7.0",
+]
 
 [project.scripts]
 automl-dl = "automl_dl.cli:app"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/automl_dl"]

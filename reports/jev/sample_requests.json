@@ -1,0 +1,367 @@
+{
+ "SPX": {
+  "model": "jev-latest",
+  "state": {
+   "recent_returns_z": [
+    -0.41,
+    0.54,
+    0.46,
+    0.22,
+    -0.24,
+    -1.43,
+    -0.4,
+    0.28,
+    1.23,
+    -3.48,
+    0.25,
+    1.81,
+    -0.3,
+    1.02,
+    -0.28,
+    -0.32,
+    -1.51,
+    -0.81,
+    -0.18,
+    -1.59,
+    -2.94,
+    3.61,
+    -0.39,
+    -0.2,
+    1.24,
+    0.5,
+    0.63,
+    -0.03,
+    0.05,
+    -1.16
+   ],
+   "summary": {
+    "move_last_3_z": -0.66,
+    "move_last_10_z": 0.41,
+    "move_last_30_z": -0.7,
+    "drawdown_from_peak_z": -5.4,
+    "rise_from_trough_z": 4.25,
+    "volatility_ratio_recent_to_long": 1.31,
+    "share_of_up_moves": 0.43,
+    "trend_slope_z_per_step": -0.171
+   },
+   "units": "returns divided by the standard deviation of the last 60 returns; no dates, assets or price levels are given"
+  },
+  "questions": {
+   "regime": {
+    "type": "choice",
+    "instructions": "Classify the current regime of the price series described in the state, judging only the shape of `recent_returns_z` and the summary statistics.",
+    "criteria": {
+     "uptrend": "Persistent rise with moderate volatility",
+     "downtrend": "Persistent decline with moderate volatility",
+     "range": "No clear direction, price oscillates around a level",
+     "turbulent": "Volatility far above normal, large moves in both directions"
+    }
+   },
+   "anomaly": {
+    "type": "noul",
+    "instructions": "Does the latest part of the series look like an abnormal event (crash, spike, or a data error) rather than ordinary market movement?"
+   },
+   "continuation": {
+    "type": "score",
+    "instructions": "How likely is the direction of the last few returns to continue over the next three observations?",
+    "criteria": [
+     "Likely to reverse",
+     "No edge either way",
+     "Likely to continue"
+    ]
+   }
+  }
+ },
+ "EURUSD": {
+  "model": "jev-latest",
+  "state": {
+   "recent_returns_z": [
+    -1.32,
+    -1.34,
+    0.79,
+    0.82,
+    -0.78,
+    1.06,
+    0.46,
+    0.83,
+    -0.2,
+    -2.45,
+    2.27,
+    -1.61,
+    -2.24,
+    -1.37,
+    -0.78,
+    -0.82,
+    -0.16,
+    -0.64,
+    -0.07,
+    0.06,
+    -1.96,
+    1.67,
+    0.24,
+    0.06,
+    -1.2,
+    -1.56,
+    -0.76,
+    -0.45,
+    -0.97,
+    0.58
+   ],
+   "summary": {
+    "move_last_3_z": -0.48,
+    "move_last_10_z": -1.37,
+    "move_last_30_z": -2.16,
+    "drawdown_from_peak_z": -21.64,
+    "rise_from_trough_z": 0.58,
+    "volatility_ratio_recent_to_long": 1.12,
+    "share_of_up_moves": 0.37,
+    "trend_slope_z_per_step": -0.429
+   },
+   "units": "returns divided by the standard deviation of the last 60 returns; no dates, assets or price levels are given"
+  },
+  "questions": {
+   "regime": {
+    "type": "choice",
+    "instructions": "Classify the current regime of the price series described in the state, judging only the shape of `recent_returns_z` and the summary statistics.",
+    "criteria": {
+     "uptrend": "Persistent rise with moderate volatility",
+     "downtrend": "Persistent decline with moderate volatility",
+     "range": "No clear direction, price oscillates around a level",
+     "turbulent": "Volatility far above normal, large moves in both directions"
+    }
+   },
+   "anomaly": {
+    "type": "noul",
+    "instructions": "Does the latest part of the series look like an abnormal event (crash, spike, or a data error) rather than ordinary market movement?"
+   },
+   "continuation": {
+    "type": "score",
+    "instructions": "How likely is the direction of the last few returns to continue over the next three observations?",
+    "criteria": [
+     "Likely to reverse",
+     "No edge either way",
+     "Likely to continue"
+    ]
+   }
+  }
+ },
+ "GOLD": {
+  "model": "jev-latest",
+  "state": {
+   "recent_returns_z": [
+    0.47,
+    0.56,
+    -0.35,
+    -0.31,
+    -2.09,
+    1.13,
+    -0.46,
+    2.07,
+    0.62,
+    -0.59,
+    0.61,
+    -1.3,
+    -0.46,
+    -1.83,
+    0.02,
+    -0.54,
+    0.18,
+    -2.01,
+    -0.95,
+    -2.96,
+    2.38,
+    -1.55,
+    -0.46,
+    1.81,
+    0.45,
+    -0.65,
+    0.89,
+    1.54,
+    0.21,
+    0.11
+   ],
+   "summary": {
+    "move_last_3_z": 1.07,
+    "move_last_10_z": 1.49,
+    "move_last_30_z": -0.64,
+    "drawdown_from_peak_z": -9.7,
+    "rise_from_trough_z": 4.71,
+    "volatility_ratio_recent_to_long": 1.24,
+    "share_of_up_moves": 0.5,
+    "trend_slope_z_per_step": -0.275
+   },
+   "units": "returns divided by the standard deviation of the last 60 returns; no dates, assets or price levels are given"
+  },
+  "questions": {
+   "regime": {
+    "type": "choice",
+    "instructions": "Classify the current regime of the price series described in the state, judging only the shape of `recent_returns_z` and the summary statistics.",
+    "criteria": {
+     "uptrend": "Persistent rise with moderate volatility",
+     "downtrend": "Persistent decline with moderate volatility",
+     "range": "No clear direction, price oscillates around a level",
+     "turbulent": "Volatility far above normal, large moves in both directions"
+    }
+   },
+   "anomaly": {
+    "type": "noul",
+    "instructions": "Does the latest part of the series look like an abnormal event (crash, spike, or a data error) rather than ordinary market movement?"
+   },
+   "continuation": {
+    "type": "score",
+    "instructions": "How likely is the direction of the last few returns to continue over the next three observations?",
+    "criteria": [
+     "Likely to reverse",
+     "No edge either way",
+     "Likely to continue"
+    ]
+   }
+  }
+ },
+ "BRENT": {
+  "model": "jev-latest",
+  "state": {
+   "recent_returns_z": [
+    -0.28,
+    -0.59,
+    0.44,
+    -0.13,
+    0.84,
+    -4.09,
+    -0.4,
+    -3.2,
+    1.34,
+    0.01,
+    -2.12,
+    -0.41,
+    0.49,
+    1.14,
+    0.01,
+    -1.27,
+    0.27,
+    -0.45,
+    0.01,
+    0.23,
+    -1.24,
+    0.79,
+    1.22,
+    0.31,
+    0.08,
+    -0.32,
+    0.2,
+    -0.9,
+    -0.5,
+    0.47
+   ],
+   "summary": {
+    "move_last_3_z": -0.53,
+    "move_last_10_z": 0.03,
+    "move_last_30_z": -1.47,
+    "drawdown_from_peak_z": -8.34,
+    "rise_from_trough_z": 1.35,
+    "volatility_ratio_recent_to_long": 1.17,
+    "share_of_up_moves": 0.53,
+    "trend_slope_z_per_step": -0.249
+   },
+   "units": "returns divided by the standard deviation of the last 60 returns; no dates, assets or price levels are given"
+  },
+  "questions": {
+   "regime": {
+    "type": "choice",
+    "instructions": "Classify the current regime of the price series described in the state, judging only the shape of `recent_returns_z` and the summary statistics.",
+    "criteria": {
+     "uptrend": "Persistent rise with moderate volatility",
+     "downtrend": "Persistent decline with moderate volatility",
+     "range": "No clear direction, price oscillates around a level",
+     "turbulent": "Volatility far above normal, large moves in both directions"
+    }
+   },
+   "anomaly": {
+    "type": "noul",
+    "instructions": "Does the latest part of the series look like an abnormal event (crash, spike, or a data error) rather than ordinary market movement?"
+   },
+   "continuation": {
+    "type": "score",
+    "instructions": "How likely is the direction of the last few returns to continue over the next three observations?",
+    "criteria": [
+     "Likely to reverse",
+     "No edge either way",
+     "Likely to continue"
+    ]
+   }
+  }
+ },
+ "BTC": {
+  "model": "jev-latest",
+  "state": {
+   "recent_returns_z": [
+    0.0,
+    -0.45,
+    0.25,
+    -0.59,
+    0.1,
+    -1.05,
+    -1.29,
+    -1.81,
+    0.53,
+    -0.2,
+    0.02,
+    -0.87,
+    -0.51,
+    -1.5,
+    0.63,
+    0.51,
+    0.02,
+    -0.7,
+    0.31,
+    0.06,
+    -0.3,
+    -0.27,
+    0.31,
+    -0.21,
+    0.04,
+    -0.37,
+    -3.19,
+    -4.4,
+    -1.54,
+    3.33
+   ],
+   "summary": {
+    "move_last_3_z": -1.51,
+    "move_last_10_z": -2.08,
+    "move_last_30_z": -2.4,
+    "drawdown_from_peak_z": -16.15,
+    "rise_from_trough_z": 3.33,
+    "volatility_ratio_recent_to_long": 1.28,
+    "share_of_up_moves": 0.43,
+    "trend_slope_z_per_step": -0.407
+   },
+   "units": "returns divided by the standard deviation of the last 60 returns; no dates, assets or price levels are given"
+  },
+  "questions": {
+   "regime": {
+    "type": "choice",
+    "instructions": "Classify the current regime of the price series described in the state, judging only the shape of `recent_returns_z` and the summary statistics.",
+    "criteria": {
+     "uptrend": "Persistent rise with moderate volatility",
+     "downtrend": "Persistent decline with moderate volatility",
+     "range": "No clear direction, price oscillates around a level",
+     "turbulent": "Volatility far above normal, large moves in both directions"
+    }
+   },
+   "anomaly": {
+    "type": "noul",
+    "instructions": "Does the latest part of the series look like an abnormal event (crash, spike, or a data error) rather than ordinary market movement?"
+   },
+   "continuation": {
+    "type": "score",
+    "instructions": "How likely is the direction of the last few returns to continue over the next three observations?",
+    "criteria": [
+     "Likely to reverse",
+     "No edge either way",
+     "Likely to continue"
+    ]
+   }
+  }
+ }
+}

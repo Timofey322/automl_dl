@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 import pandas as pd
 
 from automl_dl.labels import LABEL_FLAT, LABEL_LONG, triple_barrier_labels
@@ -24,6 +26,7 @@ def test_triple_barrier_detects_first_upper_hit() -> None:
 
     assert labels.loc[0, "label"] == LABEL_LONG
     assert labels.loc[0, "exit_offset"] == 2
+    assert labels.loc[0, "signed_move"] == math.log(102.0 / 100.0)
 
 
 def test_triple_barrier_is_flat_when_both_hit_same_candle() -> None:

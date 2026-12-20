@@ -1,0 +1,1 @@
+{"best": {"window": 60, "hidden": 128, "layers": 2, "lr": 0.001}, "seeds": [0, 1, 2], "test_from": {"SPX": "2023-12-05", "EURUSD": "2023-12-08", "GOLD": "2023-12-08", "BRENT": "2023-12-08"}}

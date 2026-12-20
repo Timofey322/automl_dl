@@ -26,8 +26,13 @@ def build_baseline_table(
     horizon: int,
     feature_columns: Sequence[str] = DEFAULT_FEATURES,
     volatility_window: int = 24,
+    trade_grab_features: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
-    """Align latest fully observable features and targets at each decision time."""
+    """Align latest fully observable features and targets at each decision time.
+
+    Optional ``trade_grab_features`` is a causal 1m (or finer) frame from
+    ``build_grab_feature_frame``; columns are asof-joined with prefix ``tg_``.
+    """
     if decision_timeframe not in frames:
         raise ValueError(f"Missing decision timeframe: {decision_timeframe}")
 
@@ -59,6 +64,19 @@ def build_baseline_table(
             direction="backward",
             allow_exact_matches=True,
         )
+
+    if trade_grab_features is not None and not trade_grab_features.empty:
+        tg = trade_grab_features.sort_index().add_prefix("tg_")
+        table = pd.merge_asof(
+            table.sort_index(),
+            tg,
+            left_index=True,
+            right_index=True,
+            direction="backward",
+            allow_exact_matches=True,
+        )
+        tg_cols = [c for c in table.columns if c.startswith("tg_")]
+        table[tg_cols] = table[tg_cols].fillna(0.0)
 
     labels = triple_barrier_labels(decision_featured, horizon=horizon)
     returns = forward_return_targets(decision_featured, (horizon,))
