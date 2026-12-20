@@ -1,0 +1,132 @@
+{
+  "model": {
+    "d_model": 128,
+    "window": 336,
+    "batch": 64,
+    "n_layers": 2,
+    "n_heads": 2,
+    "dropout": 0.04931196927736406,
+    "lr": 0.0007429017441668473,
+    "weight_decay": 2.8027964308265977e-05,
+    "residual": false
+  },
+  "best_epoch": 9,
+  "gates": {
+    "min_coverage": 0.2,
+    "max_threshold": 0.9,
+    "mean_net_above_one_se": true
+  },
+  "pred_median_strength_bp": {
+    "val": 82.21864318847656,
+    "test": 82.24502563476562
+  },
+  "rules": {
+    "previous": {
+      "threshold": 0.04146629944443703,
+      "small_move": false,
+      "adaptive": false,
+      "val": {
+        "opportunities": 1424,
+        "issued": 286,
+        "coverage": 0.20084269662921347,
+        "take_rate_issued": 0.3776223776223776,
+        "mean_net_bp_issued": 4.529246108280599,
+        "se_bp_issued": 4.088008112238425,
+        "small_move_skips": 0,
+        "passes_gates": true
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 357,
+        "coverage": 0.24860724233983286,
+        "take_rate_issued": 0.37254901960784315,
+        "mean_net_bp_issued": 2.0256647470920255,
+        "se_bp_issued": 3.70023034033816,
+        "small_move_skips": 0,
+        "passes_gates": null
+      }
+    },
+    "small_move": {
+      "threshold": 0.04146629944443703,
+      "small_move": true,
+      "adaptive": false,
+      "val": {
+        "opportunities": 1424,
+        "issued": 286,
+        "coverage": 0.20084269662921347,
+        "take_rate_issued": 0.3776223776223776,
+        "mean_net_bp_issued": 4.529246108280599,
+        "se_bp_issued": 4.088008112238425,
+        "small_move_skips": 0,
+        "passes_gates": true
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 357,
+        "coverage": 0.24860724233983286,
+        "take_rate_issued": 0.37254901960784315,
+        "mean_net_bp_issued": 2.0256647470920255,
+        "se_bp_issued": 3.70023034033816,
+        "small_move_skips": 0,
+        "passes_gates": null
+      }
+    },
+    "adaptive": {
+      "threshold": 0.04146629944443703,
+      "small_move": false,
+      "adaptive": true,
+      "val": {
+        "opportunities": 1424,
+        "issued": 341,
+        "coverage": 0.23946629213483145,
+        "take_rate_issued": 0.36950146627565983,
+        "mean_net_bp_issued": 4.661513850118351,
+        "se_bp_issued": 3.689379381125684,
+        "small_move_skips": 0,
+        "passes_gates": true
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 403,
+        "coverage": 0.28064066852367686,
+        "take_rate_issued": 0.36228287841191065,
+        "mean_net_bp_issued": 1.7743352558436742,
+        "se_bp_issued": 3.4459570608094006,
+        "small_move_skips": 0,
+        "passes_gates": null
+      }
+    },
+    "net_threshold": {
+      "threshold": 0.04146629944443703,
+      "small_move": false,
+      "adaptive": false,
+      "val": {
+        "opportunities": 1424,
+        "issued": 286,
+        "coverage": 0.20084269662921347,
+        "take_rate_issued": 0.3776223776223776,
+        "mean_net_bp_issued": 4.529246108280599,
+        "se_bp_issued": 4.088008112238425,
+        "small_move_skips": 0,
+        "passes_gates": true
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 357,
+        "coverage": 0.24860724233983286,
+        "take_rate_issued": 0.37254901960784315,
+        "mean_net_bp_issued": 2.0256647470920255,
+        "se_bp_issued": 3.70023034033816,
+        "small_move_skips": 0,
+        "passes_gates": null
+      }
+    }
+  },
+  "accepted_on_val": [
+    "previous",
+    "small_move",
+    "adaptive",
+    "net_threshold"
+  ],
+  "chosen": "adaptive"
+}

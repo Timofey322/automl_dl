@@ -1,0 +1,183 @@
+{
+  "selection": "validation mean net bp per opportunity",
+  "fixed_threshold": 0.0412909546867013,
+  "chosen_on_val": "fixed",
+  "rules": {
+    "all_trades": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 1424,
+        "coverage": 1.0,
+        "take_rate_issued": 0.30196629213483145,
+        "mean_net_bp_issued": -6.151310101641291,
+        "se_bp_issued": 1.972835464075639,
+        "sum_net_bp": -8759.4655847372,
+        "mean_net_bp_per_opportunity": -6.151310101641291
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 1436,
+        "coverage": 1.0,
+        "take_rate_issued": 0.318941504178273,
+        "mean_net_bp_issued": -0.9636495478966542,
+        "se_bp_issued": 1.9729426726410688,
+        "sum_net_bp": -1383.8007507795955,
+        "mean_net_bp_per_opportunity": -0.9636495478966542
+      }
+    },
+    "fixed": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 353,
+        "coverage": 0.2478932584269663,
+        "take_rate_issued": 0.3881019830028329,
+        "mean_net_bp_issued": 7.030428053106428,
+        "se_bp_issued": 3.637425964468527,
+        "sum_net_bp": 2481.741102746569,
+        "mean_net_bp_per_opportunity": 1.7427957182209055
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 446,
+        "coverage": 0.31058495821727017,
+        "take_rate_issued": 0.35201793721973096,
+        "mean_net_bp_issued": 2.203275692258389,
+        "se_bp_issued": 3.235047279213885,
+        "sum_net_bp": 982.6609587472415,
+        "mean_net_bp_per_opportunity": 0.684304288821199
+      }
+    },
+    "slow_take_lb20_floor75": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 1054,
+        "coverage": 0.7401685393258427,
+        "take_rate_issued": 0.31404174573055027,
+        "mean_net_bp_issued": -3.1441266615059424,
+        "se_bp_issued": 2.128256554903618,
+        "sum_net_bp": -3313.9095012272633,
+        "mean_net_bp_per_opportunity": -2.327183638502291
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 1019,
+        "coverage": 0.7096100278551533,
+        "take_rate_issued": 0.33169774288518156,
+        "mean_net_bp_issued": -0.6803005982544829,
+        "se_bp_issued": 2.171304508292368,
+        "sum_net_bp": -693.226309621318,
+        "mean_net_bp_per_opportunity": -0.48274812647724097
+      }
+    },
+    "slow_take_lb40_floor75": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 1061,
+        "coverage": 0.7450842696629213,
+        "take_rate_issued": 0.31291234684260133,
+        "mean_net_bp_issued": -3.4743218268783096,
+        "se_bp_issued": 2.127724749437591,
+        "sum_net_bp": -3686.2554583178867,
+        "mean_net_bp_per_opportunity": -2.588662540953572
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 1002,
+        "coverage": 0.6977715877437326,
+        "take_rate_issued": 0.3323353293413174,
+        "mean_net_bp_issued": -0.5312757932298308,
+        "se_bp_issued": 2.1755206259388054,
+        "sum_net_bp": -532.3383448162904,
+        "mean_net_bp_per_opportunity": -0.37070915377178965
+      }
+    },
+    "slow_take_lb40_floor50": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 771,
+        "coverage": 0.5414325842696629,
+        "take_rate_issued": 0.3229571984435798,
+        "mean_net_bp_issued": -0.5099502925018898,
+        "se_bp_issued": 2.4029048461076044,
+        "sum_net_bp": -393.17167551895704,
+        "mean_net_bp_per_opportunity": -0.2761037047183683
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 703,
+        "coverage": 0.4895543175487465,
+        "take_rate_issued": 0.34281650071123754,
+        "mean_net_bp_issued": 0.607531934668064,
+        "se_bp_issued": 2.583963127380823,
+        "sum_net_bp": 427.094950071649,
+        "mean_net_bp_per_opportunity": 0.2974198816654942
+      }
+    },
+    "slow_net_lb40_floor75": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 1061,
+        "coverage": 0.7450842696629213,
+        "take_rate_issued": 0.31291234684260133,
+        "mean_net_bp_issued": -3.4743218268783096,
+        "se_bp_issued": 2.127724749437591,
+        "sum_net_bp": -3686.2554583178867,
+        "mean_net_bp_per_opportunity": -2.588662540953572
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 1002,
+        "coverage": 0.6977715877437326,
+        "take_rate_issued": 0.3323353293413174,
+        "mean_net_bp_issued": -0.5312757932298308,
+        "se_bp_issued": 2.1755206259388054,
+        "sum_net_bp": -532.3383448162904,
+        "mean_net_bp_per_opportunity": -0.37070915377178965
+      }
+    },
+    "slow_take_lb40_floor75_smooth05": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 1009,
+        "coverage": 0.7085674157303371,
+        "take_rate_issued": 0.311199207135778,
+        "mean_net_bp_issued": -2.6264171105398533,
+        "se_bp_issued": 2.119470541543329,
+        "sum_net_bp": -2650.054864534712,
+        "mean_net_bp_per_opportunity": -1.8609935846451637
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 999,
+        "coverage": 0.6956824512534819,
+        "take_rate_issued": 0.33133133133133136,
+        "mean_net_bp_issued": -0.7328593675946712,
+        "se_bp_issued": 2.17227396562383,
+        "sum_net_bp": -732.1265082270766,
+        "mean_net_bp_per_opportunity": -0.5098374012723375
+      }
+    },
+    "step_take_lb40_floor75": {
+      "val": {
+        "opportunities": 1424,
+        "issued": 1091,
+        "coverage": 0.7661516853932584,
+        "take_rate_issued": 0.32722273143904673,
+        "mean_net_bp_issued": -2.3038657629343766,
+        "se_bp_issued": 2.1575501319067265,
+        "sum_net_bp": -2513.517547361405,
+        "mean_net_bp_per_opportunity": -1.7651106371919982
+      },
+      "test": {
+        "opportunities": 1436,
+        "issued": 1033,
+        "coverage": 0.7193593314763231,
+        "take_rate_issued": 0.33010648596321396,
+        "mean_net_bp_issued": -1.0370182843661888,
+        "se_bp_issued": 2.186091495292301,
+        "sum_net_bp": -1071.239887750273,
+        "mean_net_bp_per_opportunity": -0.7459887797703844
+      }
+    }
+  }
+}
