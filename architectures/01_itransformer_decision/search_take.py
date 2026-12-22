@@ -37,12 +37,12 @@ from range_regression import (  # noqa: E402
 )
 from trade_1rr import simulate_one  # noqa: E402
 
-WINDOWS = (128, 336, 672)
-BATCHES = (32, 64, 128, 256)
-WIDTHS = (64, 128, 256, 512)
+WINDOWS = (256, 336, 480)
+BATCHES = (32, 64, 128)
+WIDTHS = (64, 128, 256)
 LAYERS = (1, 2, 3)
-HEADS = (2, 4, 8)
-TRIALS = 30
+HEADS = (2, 4)
+TRIALS = 100
 MAX_EPOCHS = 16
 PATIENCE = 4
 MA_PERIODS = (15, 60, 336, 1320, 6600)
@@ -59,7 +59,7 @@ def main() -> None:
     panel = load_panel()
     channels = minute_channels(panel)
     context = context_channels(panel)
-    sessions = session_table(panel, min_len=max(WINDOWS))
+    sessions = session_table(panel, min_len=672)
     lengths = (sessions["end"] - sessions["start"] + 1).to_numpy()
     print(
         f"sessions {len(sessions)} length min {int(lengths.min())} "
@@ -101,28 +101,44 @@ def main() -> None:
         torch.cuda.empty_cache()
         return best_score
 
-    study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=0))
-    study.enqueue_trial(
-        {
-            "window": 336,
-            "batch": 64,
-            "d_model": 512,
-            "n_layers": 2,
-            "n_heads": 8,
-            "dropout": 0.12589618240251113,
-            "lr": 0.00039013818410402217,
-            "weight_decay": 6.990555312525427e-05,
-            "residual": False,
-        }
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    storage = "sqlite:///" + (RUN_DIR / "search_take_narrow.db").as_posix()
+    study = optuna.create_study(
+        direction="maximize",
+        sampler=optuna.samplers.TPESampler(seed=0),
+        storage=storage,
+        study_name="search_take_narrow",
+        load_if_exists=True,
     )
-    study.optimize(objective, n_trials=TRIALS, catch=(RuntimeError,))
+    if len(study.trials) == 0:
+        study.enqueue_trial(
+            {
+                "window": 336,
+                "batch": 64,
+                "d_model": 128,
+                "n_layers": 2,
+                "n_heads": 2,
+                "dropout": 0.04931196927736406,
+                "lr": 0.0007429017441668473,
+                "weight_decay": 2.8027964308265977e-05,
+                "residual": False,
+            }
+        )
+    done = len([trial for trial in study.trials if trial.state == optuna.trial.TrialState.COMPLETE])
+    remaining = max(TRIALS - done, 0)
+    print(f"study complete {done}, remaining {remaining}", flush=True)
+    if remaining:
+        study.optimize(objective, n_trials=remaining, catch=(RuntimeError,))
     best = study.best_trial
     params = dict(best.params)
     data = packed(int(params["window"]))
     split = split_masks(data["stamps"])
-    model = refit(data, split, params, int(best.user_attrs["best_epoch"]))
-    train_legs = forecast(model, model.scaled_x[split["train"]], data["today"][split["train"]], params["residual"])
-    threshold, _ = choose_threshold(panel, data, split["train"], train_legs)
+    model, best_epoch, best_score, threshold = fit_trial(panel, data, split, params)
+    model.scaled_x = scale_known(data["x"], split["train"])
+    print(
+        f"final fit epoch {best_epoch} val score {best_score:.4f} threshold {threshold:.4f}",
+        flush=True,
+    )
     train_stamps = data["stamps"][split["train"]]
     report = {
         "target": (
@@ -159,9 +175,19 @@ def main() -> None:
             "days": int((train_stamps[-1] - train_stamps[0]).days),
         },
         "trials": TRIALS,
+        "grid": {
+            "windows": list(WINDOWS),
+            "batches": list(BATCHES),
+            "widths": list(WIDTHS),
+            "layers": list(LAYERS),
+            "heads": list(HEADS),
+            "dropout": [0.0, 0.15],
+            "lr": [3e-4, 2e-3],
+            "weight_decay": [1e-5, 2e-4],
+        },
         "best_params": params,
-        "best_epoch": int(best.user_attrs["best_epoch"]),
-        "best_val_score": float(best.value),
+        "best_epoch": int(best_epoch),
+        "best_val_score": float(best_score),
         "threshold": threshold,
         "baseline_trial": trial_brief(study.trials[0]),
         "val": score_split(panel, model, data, split["val"], params["residual"], threshold),
@@ -178,7 +204,7 @@ def main() -> None:
         ],
     }
     RUN_DIR.mkdir(parents=True, exist_ok=True)
-    path = RUN_DIR / "search_take.json"
+    path = RUN_DIR / "search_take_narrow.json"
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2), flush=True)
 
@@ -192,9 +218,9 @@ def suggest(trial: optuna.Trial) -> dict:
         "d_model": d_model,
         "n_layers": trial.suggest_categorical("n_layers", list(LAYERS)),
         "n_heads": trial.suggest_categorical("n_heads", heads),
-        "dropout": trial.suggest_float("dropout", 0.0, 0.3),
-        "lr": trial.suggest_float("lr", 1e-4, 3e-3, log=True),
-        "weight_decay": trial.suggest_float("weight_decay", 1e-5, 1e-2, log=True),
+        "dropout": trial.suggest_float("dropout", 0.0, 0.15),
+        "lr": trial.suggest_float("lr", 3e-4, 2e-3, log=True),
+        "weight_decay": trial.suggest_float("weight_decay", 1e-5, 2e-4, log=True),
         "residual": trial.suggest_categorical("residual", [True, False]),
     }
 
