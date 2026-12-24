@@ -50,7 +50,7 @@ uv run python session_entry/run.py
 | 1 | Старт и планирование | Тема, куратор, репозиторий, README с планом | выполнен |
 | 2 | Разведочный анализ данных | [`notebooks/EDA.ipynb`](notebooks/EDA.ipynb): данные Binance, разметка triple barrier, признаки, стационарность, baseline | выполнен |
 | 3 | Первые ML- и DL-модели | [`notebooks/ML.ipynb`](notebooks/ML.ipynb): Dummy, KNN, логистическая регрессия, LSTM, анализ ошибок; [`notebooks/DL_next3.ipynb`](notebooks/DL_next3.ipynb): прогноз следующих трёх точек, сравнение MLP, LSTM, GRU, TCN, PatchTST, подбор гиперпараметров, работа с данными, масштабирование | выполнен |
-| 4 | ML-сервис на FastAPI | REST API: приём последних свечей, инференс модели, сигнал `LONG` / `SHORT` / `NO TRADE` с вероятностями | запланирован |
+| 4 | ML-сервис на FastAPI | REST API исследовательского проекта: метрики опытов, прогноз ширины HAR, JWT и база данных | выполнен |
 | 5 | DL-модели и AutoML | PatchTST, Temporal Transformer, LSTM; Optuna с walk-forward валидацией и OOT-holdout; сравнение с бустингом | запланирован |
 | 6 | Pretrained-модели | Сравнение Kronos, Chronos-2, Granite TTM с обучаемыми моделями на одинаковых разбиениях | запланирован |
 | 7 | MVP | Streamlit-интерфейс поверх API, Docker, бэктест Risk Engine с комиссиями | запланирован |
@@ -338,6 +338,86 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/ATR_CatBoos
 данные качает `scripts/fetch_macro_data.py`). `scripts/vol_cnn.py`: прогноз волатильности
 HAR и CNN по картинкам графика в моменты высокой волатильности. `src/automl_dl/jev.py`:
 клиент TypeSafe JEV для разметки режимов ряда (нужен ключ API).
+
+## Чекпойнт 4: сервис на FastAPI
+
+Это исследовательский проект, поэтому сервис отдаёт сохранённые метрики опытов
+и считает прогноз ширины следующей сессии моделью HAR. Отдельных весов для скачивания нет:
+числа опытов уже записаны в коде начальной загрузки, а HAR обучается на переданной истории.
+
+Схемы запросов и ответов видны в `/docs`.
+
+### Запуск в контейнерах
+
+Нужны Docker и Docker Compose. База PostgreSQL хранит записи в томе, поэтому они остаются
+после перезапуска приложения.
+
+```powershell
+copy .env.example .env
+```
+
+В `.env` замените `JWT_SECRET` и `APP_PASSWORD`. Затем:
+
+```powershell
+docker compose up --build
+```
+
+При старте контейнер приложения выполняет `alembic upgrade head` и загружает начальные записи,
+если таблица пустая. Документация: http://127.0.0.1:8000/docs
+
+Пример:
+
+```powershell
+curl http://127.0.0.1:8000/info
+```
+
+Ожидаемый ответ:
+
+```json
+{"service":"cfd-research-api","project":"Предсказание стоимости акций: торговля индексными CFD","scenario":"Сохранённые метрики опытов и прогноз ширины сессии моделью HAR","docs":"/docs"}
+```
+
+Токен:
+
+```powershell
+curl -X POST http://127.0.0.1:8000/auth/token -H "Content-Type: application/json" -d "{\"username\":\"researcher\",\"password\":\"пароль-из-env\"}"
+```
+
+Список опытов, сначала фильтр, потом страница:
+
+```powershell
+curl "http://127.0.0.1:8000/experiments?model=har&limit=5&offset=0"
+```
+
+### Локальный запуск без Docker
+
+```powershell
+uv sync --extra api --extra dev
+$env:JWT_SECRET = "replace-with-a-long-random-secret"
+$env:APP_PASSWORD = "replace-with-a-password"
+$env:DATABASE_URL = "sqlite:///./research.db"
+uv run alembic upgrade head
+uv run python -m api.seed
+uv run uvicorn api.main:app --reload
+```
+
+### Как связан один запрос
+
+`DELETE /experiments/1` проходит так. Маршрут в `api/routes.py` не открывает базу сам.
+`Depends(get_db)` создаёт сессию SQLAlchemy, `Depends(require_admin)` читает
+`Authorization: Bearer`, проверяет подпись и срок токена и роль. Если токена нет
+или он просрочен, ответ 401. Если роль не `admin`, ответ 403. Затем
+`api/service.py` удаляет запись через ORM. Если записи нет, ответ 404.
+Схемы JSON лежат в `api/schemas.py`, таблица — в `api/models.py`.
+
+### Тесты
+
+Тесты используют отдельную базу SQLite и своего пользователя.
+
+```powershell
+uv sync --extra api --extra dev
+uv run pytest tests/test_api.py
+```
 
 ## Проверка
 
