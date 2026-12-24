@@ -1,0 +1,32 @@
+{
+ "model": "google/timesfm-3.0-pytorch",
+ "license": "TimesFM Non-Commercial License v1.0",
+ "context": 512,
+ "horizon": 3,
+ "stride": 1,
+ "device": "cuda",
+ "rows": 35032,
+ "seconds": 355.84819069999503,
+ "test_from": "2025-11-15 07:00:00+00:00",
+ "test_to": "2026-11-15 04:00:00+00:00",
+ "metrics": {
+  "r2_rw_mean": -0.028567845526549156,
+  "r2_rw_t1": -0.024700064228543317,
+  "mae_t1": 0.6962496089202207,
+  "dir_acc_t1": 0.5004583213978803,
+  "forecast_std_t1": 0.14725678820335195,
+  "actual_std_t1": 1.035625507231478,
+  "r2_rw_t2": -0.027875521969586314,
+  "mae_t2": 1.0029629349269418,
+  "dir_acc_t2": 0.5048332666018418,
+  "forecast_std_t2": 0.22442106212967147,
+  "actual_std_t2": 1.492734392732026,
+  "r2_rw_t3": -0.033127950381517834,
+  "mae_t3": 1.2431087374929806,
+  "dir_acc_t3": 0.5098689856399108,
+  "forecast_std_t3": 0.3042202759031644,
+  "actual_std_t3": 1.836142090062343,
+  "median_abs_forecast_vol": 0.16331158966293693
+ },
+ "note": "Targets are cumulative log returns to t+1,t+2,t+3 divided by causal EWMA vol (span 168). R\u00b2 is against the random walk (zero forecast)."
+}

@@ -1,0 +1,44 @@
+{
+ "native": {
+  "depth": 6,
+  "lr": 0.1038052603539033,
+  "l2": 4.815573400076287
+ },
+ "catboost": {
+  "depth": 8,
+  "lr": 0.024792244295566937,
+  "l2": 0.3591127471229761,
+  "random_strength": 0.5094912586937067,
+  "min_data": 138,
+  "trees": 159
+ },
+ "mlp": {
+  "hidden": 128,
+  "layers": 1,
+  "dropout": 0.004397177325662055,
+  "lr": 0.0012526014124645834,
+  "weight_decay": 0.00023395641305803058
+ },
+ "features": [
+  "ret_1",
+  "ret_3",
+  "ret_6",
+  "ret_12",
+  "ret_24",
+  "ret_48",
+  "atr_pct",
+  "atr_slow",
+  "vol",
+  "volume_rel",
+  "hour_sin",
+  "hour_cos",
+  "p1",
+  "p2",
+  "p3",
+  "q10",
+  "q50",
+  "q90",
+  "q_width",
+  "vol_hat"
+ ]
+}

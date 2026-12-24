@@ -1,0 +1,73 @@
+{
+  "train_mean_up": 97.6765365600586,
+  "train_mean_down": 100.28267669677734,
+  "best_epoch": 5,
+  "threshold": 0.04585187956690788,
+  "val_score": 2.4475966013149555,
+  "splits": {
+    "train": {
+      "n": 4280,
+      "pred_down_stronger": 1.0,
+      "actual_down_stronger": 0.505607476635514,
+      "direction_hit": 0.505607476635514,
+      "median_pred_up": 87.20195007324219,
+      "median_pred_down": 91.357177734375,
+      "median_pred_gap_down_minus_up": 4.1468505859375,
+      "std_pred_gap": 1.593687653541565,
+      "median_actual_up": 68.51615905761719,
+      "median_actual_down": 69.94889068603516,
+      "corr_pred_up_down": 0.9999963136637956,
+      "corr_actual_up_down": -0.1514598622365683
+    },
+    "val": {
+      "n": 1424,
+      "pred_down_stronger": 1.0,
+      "actual_down_stronger": 0.49087078651685395,
+      "direction_hit": 0.49087078651685395,
+      "median_pred_up": 87.20175170898438,
+      "median_pred_down": 91.3462142944336,
+      "median_pred_gap_down_minus_up": 4.14013671875,
+      "std_pred_gap": 1.596693515777588,
+      "median_actual_up": 58.07058334350586,
+      "median_actual_down": 54.66462326049805,
+      "corr_pred_up_down": 0.9999955125727713,
+      "corr_actual_up_down": -0.12016716503767932
+    },
+    "test": {
+      "n": 1436,
+      "pred_down_stronger": 1.0,
+      "actual_down_stronger": 0.5069637883008357,
+      "direction_hit": 0.5069637883008357,
+      "median_pred_up": 87.16797637939453,
+      "median_pred_down": 91.33866119384766,
+      "median_pred_gap_down_minus_up": 4.149845123291016,
+      "std_pred_gap": 1.5934321880340576,
+      "median_actual_up": 57.57594299316406,
+      "median_actual_down": 57.54795837402344,
+      "corr_pred_up_down": 0.9999960833821837,
+      "corr_actual_up_down": -0.31787700098908567
+    }
+  },
+  "test_assets": {
+    "SPX": {
+      "pred_down_stronger": 1.0,
+      "actual_down_stronger": 0.5264623955431755,
+      "median_gap": 4.150108337402344
+    },
+    "NDX": {
+      "pred_down_stronger": 1.0,
+      "actual_down_stronger": 0.5125348189415042,
+      "median_gap": 4.128456115722656
+    },
+    "DJI": {
+      "pred_down_stronger": 1.0,
+      "actual_down_stronger": 0.49025069637883006,
+      "median_gap": 4.15191650390625
+    },
+    "RUT": {
+      "pred_down_stronger": 1.0,
+      "actual_down_stronger": 0.4986072423398329,
+      "median_gap": 4.1563568115234375
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "models": [
+  "PatchTST",
+  "CatBoost"
+ ],
+ "patchtst_job": "volatility",
+ "chosen_on": "validation logloss of the single CatBoost",
+ "formulas": [
+  "ATR(14)",
+  "lagged log returns",
+  "hour sin/cos",
+  "volume vs 24h mean"
+ ]
+}

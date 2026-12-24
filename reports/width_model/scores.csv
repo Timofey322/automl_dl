@@ -1,0 +1,5 @@
+model,r2_vs_train_mean
+train_mean,0.0
+atr_x_sqrt3,-0.6680736358104462
+ewma_abs_x_sqrt3,0.2332034342740429
+catboost,0.2931531853316838

@@ -1,0 +1,19 @@
+{
+  "epoch": 5,
+  "val_score": 2.4475966013149555,
+  "threshold": 0.04585187956690788,
+  "issued": 499,
+  "mean_net_bp": 3.61403942728369,
+  "se_bp": 3.2949494927907255,
+  "profit_covers_one_se": true,
+  "profit_covers_two_se": false,
+  "sum_net_bp": 1803.4056742145615,
+  "max_drawdown_bp": -2066.457500854123,
+  "drawdown_peak_date": "2026-03-17",
+  "drawdown_trough_date": "2026-07-09",
+  "max_stop_streak": 10,
+  "stop_streak_end_date": "2025-12-01",
+  "stops": 129,
+  "takes": 159,
+  "session_exits": 211
+}

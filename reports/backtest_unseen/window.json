@@ -1,0 +1,5 @@
+{
+ "test_from": "2025-11-15 07:00:00+00:00",
+ "test_to": "2026-11-15 04:00:00+00:00",
+ "trained_through": "validation half-year"
+}

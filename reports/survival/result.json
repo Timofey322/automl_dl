@@ -1,0 +1,178 @@
+{
+  "rule": "same frozen hyperparameters, spread costs, and train threshold; test is scored once per seed and is not used to choose the seed",
+  "commission_bp": 1.05,
+  "seeds": [
+    {
+      "issued": 499,
+      "mean_net_bp": 3.61403942728369,
+      "se_bp": 3.2949494927907255,
+      "sum_net_bp": 1803.4056742145615,
+      "mean_after_commission_bp": 2.564039427283692,
+      "sum_after_commission_bp": 1279.4556742145624,
+      "t_stat": 1.0968421322363593,
+      "seed": 0,
+      "best_epoch": 5,
+      "val_score": 2.4475966013149555,
+      "threshold": 0.04585187956690788,
+      "take_rate": 0.3186372745490982
+    },
+    {
+      "issued": 285,
+      "mean_net_bp": 8.041721812040379,
+      "se_bp": 4.047420982674623,
+      "sum_net_bp": 2291.890716431508,
+      "mean_after_commission_bp": 6.991721812040381,
+      "sum_after_commission_bp": 1992.6407164315085,
+      "t_stat": 1.9868755551902673,
+      "seed": 1,
+      "best_epoch": 9,
+      "val_score": 1.7326295424425493,
+      "threshold": 0.05753074809908867,
+      "take_rate": 0.36140350877192984
+    },
+    {
+      "issued": 285,
+      "mean_net_bp": 5.406236878504431,
+      "se_bp": 4.3686632065821795,
+      "sum_net_bp": 1540.7775103737629,
+      "mean_after_commission_bp": 4.356236878504434,
+      "sum_after_commission_bp": 1241.5275103737636,
+      "t_stat": 1.2375036991542308,
+      "seed": 2,
+      "best_epoch": 2,
+      "val_score": 1.2322678841065944,
+      "threshold": 0.032722778618335724,
+      "take_rate": 0.312280701754386
+    },
+    {
+      "issued": 380,
+      "mean_net_bp": 3.396947770172321,
+      "se_bp": 3.9709752783967494,
+      "sum_net_bp": 1290.840152665482,
+      "mean_after_commission_bp": 2.346947770172324,
+      "sum_after_commission_bp": 891.8401526654831,
+      "t_stat": 0.855444199980971,
+      "seed": 3,
+      "best_epoch": 1,
+      "val_score": -1.2836646011204111,
+      "threshold": 0.0416937381029129,
+      "take_rate": 0.3026315789473684
+    },
+    {
+      "issued": 213,
+      "mean_net_bp": 5.396527401744113,
+      "se_bp": 5.075929902641069,
+      "sum_net_bp": 1149.460336571496,
+      "mean_after_commission_bp": 4.346527401744114,
+      "sum_after_commission_bp": 925.8103365714962,
+      "t_stat": 1.06316034800564,
+      "seed": 4,
+      "best_epoch": 1,
+      "val_score": -0.13156784159214224,
+      "threshold": 0.035110287740826605,
+      "take_rate": 0.28169014084507044
+    }
+  ],
+  "seed_mean_net_bp": {
+    "mean": 5.171094657948986,
+    "std": 1.8653840230914505,
+    "min": 3.396947770172321,
+    "max": 8.041721812040379,
+    "positive_seeds": 5
+  },
+  "seed0_quarters": [
+    {
+      "issued": 124,
+      "mean_net_bp": 1.6132053471457666,
+      "se_bp": 6.5705215234199175,
+      "sum_net_bp": 200.03746304607506,
+      "mean_after_commission_bp": 0.5632053471457683,
+      "sum_after_commission_bp": 69.83746304607527,
+      "t_stat": 0.24552165933794898,
+      "start": "2025-07-28",
+      "end": "2025-12-04"
+    },
+    {
+      "issued": 125,
+      "mean_net_bp": 8.410249863764326,
+      "se_bp": 6.7755545670904045,
+      "sum_net_bp": 1051.2812329705407,
+      "mean_after_commission_bp": 7.36024986376433,
+      "sum_after_commission_bp": 920.0312329705413,
+      "t_stat": 1.2412636900031493,
+      "start": "2025-12-04",
+      "end": "2026-04-05"
+    },
+    {
+      "issued": 125,
+      "mean_net_bp": -4.429863434572486,
+      "se_bp": 6.599676423888791,
+      "sum_net_bp": -553.7329293215607,
+      "mean_after_commission_bp": -5.479863434572484,
+      "sum_after_commission_bp": -684.9829293215605,
+      "t_stat": -0.6712243373838371,
+      "start": "2026-04-05",
+      "end": "2026-08-19"
+    },
+    {
+      "issued": 125,
+      "mean_net_bp": 8.846559260156049,
+      "se_bp": 6.415112455299661,
+      "sum_net_bp": 1105.8199075195062,
+      "mean_after_commission_bp": 7.796559260156052,
+      "sum_after_commission_bp": 974.5699075195065,
+      "t_stat": 1.3790185786763127,
+      "start": "2026-08-19",
+      "end": "2026-12-13"
+    }
+  ],
+  "seed0_assets": [
+    {
+      "issued": 116,
+      "mean_net_bp": 0.2504157528983363,
+      "se_bp": 6.378369487591041,
+      "sum_net_bp": 29.048227336207006,
+      "mean_after_commission_bp": -0.7995842471016608,
+      "sum_after_commission_bp": -92.75177266379265,
+      "t_stat": 0.03926015157721952,
+      "asset": "SPX"
+    },
+    {
+      "issued": 120,
+      "mean_net_bp": 6.7424162511693995,
+      "se_bp": 7.298670673639682,
+      "sum_net_bp": 809.0899501403279,
+      "mean_after_commission_bp": 5.692416251169404,
+      "sum_after_commission_bp": 683.0899501403285,
+      "t_stat": 0.923786885675047,
+      "asset": "NDX"
+    },
+    {
+      "issued": 131,
+      "mean_net_bp": -0.8120424740829322,
+      "se_bp": 5.6815284529984,
+      "sum_net_bp": -106.37756410486412,
+      "mean_after_commission_bp": -1.862042474082931,
+      "sum_after_commission_bp": -243.927564104864,
+      "t_stat": -0.14292676359904183,
+      "asset": "DJI"
+    },
+    {
+      "issued": 132,
+      "mean_net_bp": 8.118523188203715,
+      "se_bp": 6.95741719003042,
+      "sum_net_bp": 1071.6450608428904,
+      "mean_after_commission_bp": 7.0685231882037165,
+      "sum_after_commission_bp": 933.0450608428906,
+      "t_stat": 1.1668875052996812,
+      "asset": "RUT"
+    }
+  ],
+  "seed0_bootstrap": {
+    "draws": 5000,
+    "p05": -1.7293579614569614,
+    "p50": 3.677654630959041,
+    "p95": 9.119757432179393,
+    "share_nonpositive": 0.1342
+  }
+}

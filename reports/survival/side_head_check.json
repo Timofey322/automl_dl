@@ -1,0 +1,40 @@
+{
+  "best_epoch": 4,
+  "val_score": 4.362868221506758,
+  "threshold": 0.0,
+  "splits": {
+    "train": {
+      "forecast_long_share": 0.43901869158878504,
+      "actual_long_share": 0.49439252336448597,
+      "side_hit": 0.5623831775700935,
+      "corr_side_actual": 0.13280897615347348,
+      "median_abs_side_bp": 8.322159767150879,
+      "std_side_bp": 8.24315071105957,
+      "median_width_up": 87.81513977050781,
+      "median_width_down": 99.94210815429688,
+      "corr_width_up_down": 0.990809178501306
+    },
+    "val": {
+      "forecast_long_share": 0.4410112359550562,
+      "actual_long_share": 0.5091292134831461,
+      "side_hit": 0.5231741573033708,
+      "corr_side_actual": 0.05758588161847892,
+      "median_abs_side_bp": 8.321239471435547,
+      "std_side_bp": 8.243511199951172,
+      "median_width_up": 87.81558227539062,
+      "median_width_down": 99.94584655761719,
+      "corr_width_up_down": 0.9907681743305999
+    },
+    "test": {
+      "forecast_long_share": 0.4449860724233983,
+      "actual_long_share": 0.49303621169916434,
+      "side_hit": 0.4853760445682451,
+      "corr_side_actual": -0.020136211658522803,
+      "median_abs_side_bp": 8.319280624389648,
+      "std_side_bp": 8.252594947814941,
+      "median_width_up": 87.81549072265625,
+      "median_width_down": 99.93739318847656,
+      "corr_width_up_down": 0.990660209876282
+    }
+  }
+}
