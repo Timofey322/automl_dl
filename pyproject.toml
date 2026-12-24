@@ -47,6 +47,16 @@ dev = [
 markets = [
     "yfinance>=1.7.0",
 ]
+api = [
+    "alembic>=1.14",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "psycopg[binary]>=3.2",
+    "pyjwt>=2.9",
+    "python-multipart>=0.0.12",
+    "sqlalchemy>=2.0",
+    "uvicorn>=0.32",
+]
 
 [project.scripts]
 automl-dl = "automl_dl.cli:app"
@@ -64,6 +74,7 @@ packages = ["src/automl_dl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 
 [tool.ruff]
