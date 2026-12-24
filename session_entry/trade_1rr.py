@@ -170,6 +170,14 @@ def score_book(panel, packed, direction, idx, *, use_pred_strength: bool, streng
 
 
 def simulate_one(panel, asset: int, side: int, strength_bp: float, start: int, end: int):
+    trade = simulate_path(panel, asset, side, strength_bp, start, end)
+    if trade is None:
+        return None
+    net, reason, _ = trade
+    return net, reason
+
+
+def simulate_path(panel, asset: int, side: int, strength_bp: float, start: int, end: int):
     if side == 0 or not np.isfinite(strength_bp) or strength_bp <= 0:
         return None
     entry = float(panel["close"][start, asset])
@@ -189,17 +197,22 @@ def simulate_one(panel, asset: int, side: int, strength_bp: float, start: int, e
         hit_stop = hi >= stop if side < 0 else lo <= stop
         hit_take = lo <= take if side < 0 else hi >= take
         if hit_stop:
-            return net_bp(side, entry, stop, spread_in, float(panel["spread"][i, asset])), 0
+            return net_bp(side, entry, stop, spread_in, float(panel["spread"][i, asset])), 0, i
         if hit_take:
-            return net_bp(side, entry, take, spread_in, float(panel["spread"][i, asset])), 1
+            return net_bp(side, entry, take, spread_in, float(panel["spread"][i, asset])), 1, i
     exit_px = float(panel["close"][end, asset])
-    return net_bp(side, entry, exit_px, spread_in, float(panel["spread"][end, asset])), 2
+    return net_bp(side, entry, exit_px, spread_in, float(panel["spread"][end, asset])), 2, end
+
+
+COMMISSION_BP = 1.05  # round trip
 
 
 def net_bp(side: int, entry: float, exit_px: float, spread_in: float, spread_out: float) -> float:
     if not np.isfinite(exit_px) or not np.isfinite(spread_out):
         return float("nan")
-    return 10000.0 * (side * (exit_px / entry - 1.0) - spread_in - max(spread_out, 0.0))
+    # Prices are mids, so each leg costs half of its spread.
+    gross = side * (exit_px / entry - 1.0)
+    return 10000.0 * (gross - 0.5 * (spread_in + max(spread_out, 0.0))) - COMMISSION_BP
 
 
 def summarize(nets: np.ndarray, reasons: np.ndarray, skipped: int) -> dict:

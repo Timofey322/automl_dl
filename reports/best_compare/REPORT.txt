@@ -54,4 +54,4 @@ Dropout от 0 до 0.15. Шаг градиента от 0.0003 до 0.002. Weig
 Оба плюса не больше своей ошибки среднего.
 
 Основной алгоритм проекта вынесен из экспериментов с архитектурами в session_entry/.
-Запуск: python session_entry/run.py.
+Запуск: python session_entry/run_itransformer.py.
